@@ -1,0 +1,22 @@
+(module coop.storage.paths
+  (import "../host/bun.eli" physical-path contained?)
+  (import "../errors.eli" ensure)
+  (defun expand-home (host path home)
+    (if (= path "~") home
+      (if (js-call path :startsWith "~/")
+        (js-call (get host :path) :join home (js-call path :slice 2)) path)))
+  (defun resolve-paths (host env home install-root &optional source-root)
+    (let* ((path (get host :path))
+           (xdg (get env :XDG_STATE_HOME (js-call path :join home ".local/state")))
+           (state (expand-home host (get env :COOP_STATE_DIR
+                    (js-call path :join xdg "coop")) home))
+           (install (js-call path :resolve install-root)))
+      (ensure (js-call path :isAbsolute state) "invalid_state_path" "State root must be absolute")
+      (setq state (physical-path host state))
+      (ensure (not (contained? host (physical-path host install) state))
+        "invalid_state_path" "State must remain outside installation")
+      (when source-root
+        (ensure (not (contained? host (physical-path host source-root) state))
+          "invalid_state_path" "State must remain outside source"))
+      (js-object :installRoot install :stateRoot state)))
+  (export resolve-paths expand-home))

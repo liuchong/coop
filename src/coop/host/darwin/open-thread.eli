@@ -1,0 +1,34 @@
+(module coop.host.darwin.open-thread
+  (defconst hostGlobal (js* "globalThis"))
+  (import "../bun.eli" spawn-command)
+  (import "../../agents/common.eli" require-control)
+  ;; Bounded native ObjC binding only, not UI scripting. Framework lookup uses
+  ;; ObjC.import; no compiled helper, SDK or fixed system path.
+  (defconst source
+    (str "ObjC.import('AppKit');\n"
+      "function run(argv) {\n"
+      " const pid=Number(argv[0]), id=argv[1], seconds=Number(argv[2]);\n"
+      " const app=$.NSRunningApplication.runningApplicationWithProcessIdentifier(pid);\n"
+      " if (!app || app.isTerminated || ObjC.unwrap(app.bundleIdentifier)!=='com.openai.codex') return JSON.stringify({ok:false,status:'process-changed'});\n"
+      " const target=$.NSAppleEventDescriptor.descriptorWithProcessIdentifier(pid);\n"
+      " const event=$.NSAppleEventDescriptor.appleEventWithEventClassEventIDTargetDescriptorReturnIDTransactionID(0x4755524c,0x4755524c,target,-1,0);\n"
+      " event.setParamDescriptorForKeyword($.NSAppleEventDescriptor.descriptorWithString('codex://threads/'+id),0x2d2d2d2d);\n"
+      " const error=Ref();\n"
+      " event.sendEventWithOptionsTimeoutError(0x20011,Math.min(seconds,2),error);\n"
+      " return JSON.stringify(error[0] && !error[0].isNil() ? {ok:false,status:Number(error[0].code)} : {ok:true,state:'requested'});\n"
+      "}\n"))
+  (defun request (host pid thread seconds)
+    (require-control (= (get (get host :process) :platform) "darwin") "receiver-load-unsupported" "Native existing-App loading requires macOS")
+    (require-control (and (Number/isInteger pid) (> pid 0) (<= pid 2147483647)
+      (= (value-type thread) "string") (js-call (new hostGlobal.RegExp "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$" "i") :test thread)
+      (Number/isFinite seconds) (> seconds 0)) "receiver-load-target" "Invalid existing App PID/thread/deadline")
+    (let* ((result (spawn-command host (js-array "osascript" "-l" "JavaScript" "-e" source (str pid) thread (str seconds))
+                    (js-object :timeout (Math/max 1 (Math/min 2500 (Math/ceil (* seconds 1000)))) :env (get (get host :process) :env))))
+           (value (try (JSON/parse (js-call (get result :stdout) :toString)) (catch error (js-object :ok (not t) :status "native-binding-unavailable"))))
+           (status (get value :status)))
+      (require-control (and (= (get result :exitCode) 0) (= (get value :ok) t))
+        (if (js-call (js-array -1743 -1744) :includes status) "receiver-load-permission-denied" "receiver-load-rejected")
+        (str "Native load rejected (" (if (or (= (value-type status) "number") (js-call (js-array "process-changed" "native-binding-unavailable") :includes status)) status "unconfirmed")
+          "); no prompt sent or permission UI requested"))
+      (js-object :state "requested" :transport "native-pid-get-url" :promptSent (not t))))
+  (export request))

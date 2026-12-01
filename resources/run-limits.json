@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "profiles_mib": {
+    "build": 8192,
+    "runtime": 4096
+  },
+  "per_run_physical_fraction": 0.375,
+  "approved_build_ceiling_mib": 12288,
+  "approved_build_physical_fraction": 0.1875,
+  "available_reserve_mib": 1024,
+  "available_reserve_fraction": 0.05,
+  "poll_seconds": 0.25,
+  "adaptive": {
+    "max_profiles_mib": {
+      "build": 24576,
+      "runtime": 16384
+    },
+    "growth_factor": 1.5,
+    "growth_step_mib": 1024,
+    "growth_trigger": 0.8,
+    "growth_interval_seconds": 1
+  },
+  "change_reason": "Current explicit correction: warning pressure with adequate available memory permits a single monitored workload; only critical or warning with genuinely low headroom blocks startup. Warning reclaim needs sustained low headroom; hard limits and isolation remain unchanged.",
+  "revisions": [
+    {
+      "changed_on": "2026-10-18",
+      "reason": "Replace small fixed ceilings with bounded headroom-aware growth under current explicit correction.",
+      "record": {
+        "version": 1,
+        "profiles_mib": {
+          "build": 8192,
+          "runtime": 2048
+        },
+        "per_run_physical_fraction": 0.125,
+        "approved_build_ceiling_mib": 12288,
+        "approved_build_physical_fraction": 0.1875,
+        "aggregate_mib": 16384,
+        "aggregate_physical_fraction": 0.25,
+        "available_reserve_mib": 1024,
+        "available_reserve_fraction": 0.1,
+        "poll_seconds": 0.25
+      }
+    },
+    {
+      "changed_on": "2026-10-18",
+      "reason": "Remove cross-conversation reservations and quotas; independent per-run hard caps, advisory growth and owned-process cleanup only.",
+      "record": {
+        "version": 2,
+        "profiles_mib": {
+          "build": 8192,
+          "runtime": 4096
+        },
+        "per_run_physical_fraction": 0.375,
+        "approved_build_ceiling_mib": 12288,
+        "approved_build_physical_fraction": 0.1875,
+        "aggregate_mib": 49152,
+        "aggregate_physical_fraction": 0.75,
+        "available_reserve_mib": 1024,
+        "available_reserve_fraction": 0.05,
+        "poll_seconds": 0.25,
+        "adaptive": {
+          "max_profiles_mib": {
+            "build": 24576,
+            "runtime": 16384
+          },
+          "minimum_start_mib": 64,
+          "growth_factor": 1.5,
+          "growth_step_mib": 1024,
+          "growth_trigger": 0.8,
+          "growth_interval_seconds": 1,
+          "growth_grace_seconds": 5,
+          "pressure_grace_seconds": 3
+        },
+        "change_reason": "Replace small fixed ceilings with bounded headroom-aware growth under current explicit correction."
+      }
+    },
+    {
+      "changed_on": "2026-10-21",
+      "reason": "Account for Darwin compressed footprint and bound concurrency/combined usage within each conversation, without cross-conversation quotas.",
+      "record": {
+        "version": 3,
+        "profiles_mib": {
+          "build": 8192,
+          "runtime": 4096
+        },
+        "per_run_physical_fraction": 0.375,
+        "approved_build_ceiling_mib": 12288,
+        "approved_build_physical_fraction": 0.1875,
+        "available_reserve_mib": 1024,
+        "available_reserve_fraction": 0.05,
+        "poll_seconds": 0.25,
+        "adaptive": {
+          "max_profiles_mib": {
+            "build": 24576,
+            "runtime": 16384
+          },
+          "growth_factor": 1.5,
+          "growth_step_mib": 1024,
+          "growth_trigger": 0.8,
+          "growth_interval_seconds": 1
+        },
+        "change_reason": "Remove cross-conversation reservations and quotas; independent per-run hard caps, advisory growth and owned-process cleanup only."
+      }
+    },
+    {
+      "changed_on": "2026-10-30",
+      "reason": "Current explicit correction: warning pressure with adequate available memory permits a single monitored workload; only critical or warning with genuinely low headroom blocks startup. Warning reclaim needs sustained low headroom; hard limits and isolation remain unchanged.",
+      "record": {
+        "version": 4,
+        "profiles_mib": {
+          "build": 8192,
+          "runtime": 4096
+        },
+        "per_run_physical_fraction": 0.375,
+        "approved_build_ceiling_mib": 12288,
+        "approved_build_physical_fraction": 0.1875,
+        "available_reserve_mib": 1024,
+        "available_reserve_fraction": 0.05,
+        "poll_seconds": 0.25,
+        "adaptive": {
+          "max_profiles_mib": {
+            "build": 24576,
+            "runtime": 16384
+          },
+          "growth_factor": 1.5,
+          "growth_step_mib": 1024,
+          "growth_trigger": 0.8,
+          "growth_interval_seconds": 1
+        },
+        "change_reason": "Account for Darwin compressed footprint and bound concurrency/combined usage within each conversation, without cross-conversation quotas.",
+        "conversation": {
+          "hard_mib": 24576,
+          "physical_fraction": 0.375,
+          "max_parallel": 2,
+          "startup_factor": 1.5,
+          "startup_margin_mib": 256,
+          "projection_fraction": 0.8,
+          "stale_seconds": 5,
+          "pressure_grace_seconds": 3,
+          "pressure_min_mib": 256
+        }
+      }
+    }
+  ],
+  "conversation": {
+    "hard_mib": 24576,
+    "physical_fraction": 0.375,
+    "max_parallel": 2,
+    "startup_factor": 1.5,
+    "startup_margin_mib": 256,
+    "projection_fraction": 0.8,
+    "stale_seconds": 5,
+    "pressure_grace_seconds": 15,
+    "pressure_min_mib": 256,
+    "pressure_available_mib": 256
+  }
+}

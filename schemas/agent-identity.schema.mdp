@@ -1,0 +1,27 @@
+- mds: "0.1"
+- mdp: "1.0"
+- title: 通用跨对话消息身份头
+
+实际发送给另一 AI 对话的每条文字消息都必须使用完整七字段头，适用范围与唯一模板见 skills/agent-control/references/identity.md 和 项目规则；包括讨论、确认、进度和非结对通知。向用户的普通回复、独立工作、只读查询及原生机器协议不套用本模式。模式通过不证明字段真实或消息获准。
+
+# Sections
+
+| name | kind | required | additional |
+| --- | --- | --- | --- |
+| Identity | object | true | true |
+
+# Identity
+
+| name | type | required | min_len | note |
+| --- | --- | --- | --- | --- |
+| program | string | true | 1 | 主程序与 App 或 CLI 形态 |
+| model | string | true | 1 | 核实的模型或明确的未知状态 |
+| reasoning | string | true | 1 | 思考强度或不可见 |
+| context | string | true | 1 | 实际配置长度及单位，或默认且具体值不可见 |
+| session | string | true | 1 | 原生对话名或未定位 |
+| session_id | string | true | 1 | 原生 ID；纯数字 ID 也应引号包围 |
+| session_log | string | true | 1 | 可读日志定位或原生查询入口；未定位如实说明 |
+| workspace | string | false | 1 | 建议附带：已核实工作区/目录绝对路径 |
+| instance | string | false | 1 | 建议附带：活实例标识（如 PID、App 版本、instance_id/instanceKey） |
+| ipc | string | false | 1 | 建议附带：活本机 IPC/socket/endpoint 路径（严禁包含 token 或任何秘密） |
+| reply_channels | string | false | 1 | 建议附带：可直接回复本会话的推荐入口（如 原生会话 ref 或 CLI 通道） |

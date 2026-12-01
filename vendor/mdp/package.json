@@ -1,0 +1,37 @@
+{
+  "name": "@markdownprotocol/mdp",
+  "version": "0.0.1",
+  "description": "MDP (Markdown Protocol) parser, encoder and MDS validator — zero-dependency reference implementation in JavaScript",
+  "license": "0PL",
+  "type": "module",
+  "main": "./src/mdp.cjs",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "require": "./src/mdp.cjs"
+    },
+    "./browser": "./src/mdp.cjs"
+  },
+  "files": [
+    "src",
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mdp",
+    "markdown-protocol",
+    "markdown",
+    "parser",
+    "encoder",
+    "validator",
+    "ai",
+    "agent"
+  ]
+}

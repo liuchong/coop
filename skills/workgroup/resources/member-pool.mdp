@@ -1,0 +1,18 @@
+# Pool
+
+- id: local-desktop-members
+- activation: explicit-workgroup
+- purpose: 工作组可选配置的唯一维护源；不是已运行成员列表
+- context_default: recommended-default
+- start_policy: separate-authorized-setup
+- fast: false
+- subagents: false
+
+# Profiles
+
+| id | tool | surface | provider_id | model_id | reasoning_kind | reasoning | context_policy | context_tokens | alternative_family |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| sample-developer | codex | desktop | example-provider | example-model | reasoning-effort | high | recommended-default | null | none |
+| sample-reviewer | opencode | desktop | example-provider | example-model | model-variant | high | recommended-default | null | none |
+
+示例中的 provider 与 model 均为占位。以用户实际选择及原生目录读回的参数建立项目成员池。工具类型、桌面/CLI 形态与项目地址分别核对；绑定活实例和原生会话后才能通信。已有会话保留原模型。

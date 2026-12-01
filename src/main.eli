@@ -1,0 +1,21 @@
+(module coop.main
+  (import "node:url" fileURLToPath)
+  (import "./coop/host/bun.eli" create-host close-host)
+  (import "./coop/cli.eli" dispatch)
+  (defconst host (create-host))
+  (defconst process (get host :process))
+  (defasync main ()
+    (try
+      (let* ((file (fileURLToPath (js* "import.meta.url")))
+             (root (js-call (get host :path) :resolve (js-call (get host :path) :dirname file) ".."))
+             (result (await (dispatch host root (js-call (get process :argv) :slice 2)))))
+        (unless (get result :silent)
+          (js-call (get process :stdout) :write (str (JSON/stringify (get result :data) nil 2) "\n")))
+        (put process :exitCode (get result :exitCode)))
+      (catch error
+        (let ((code (get error :code "io_error")))
+          (js-call (get process :stderr) :write (str (JSON/stringify
+            (js-object :code code :message (get error :message "Command failed"))) "\n"))
+          (put process :exitCode (if (= code "arguments") 2 1))))
+      (finally (close-host host))))
+  (main))

@@ -1,0 +1,52 @@
+(module coop.agents.send-gate
+  (import "./common.eli" :as Common)
+  (import "../host/bun.eli" attributes read-json sha256 assert-plain-chain physical-path)
+  (import "../storage/atomic.eli" write-json)
+  ;; One bounded state record per native receiver, shared by all local senders.
+  ;; It contains no prompt or history. A rejected operation is never queued.
+  (defconst interval-ms 30000)
+  (defun clock (host)
+    (if (get host :agentSendClock) (funcall (get host :agentSendClock)) (Date/now)))
+  (defun target-key (home ident)
+    (sha256 (JSON/stringify (js-array "codex" home ident))))
+  (defun remaining-ms (prior now)
+    (if (nil? prior) 0
+      (progn
+        (Common/require_control (and (= (get prior :schemaVersion) 1) (Number/isFinite (get prior :sentAt)) (>= (get prior :sentAt) 0))
+          "send-guard-state" "Invalid send admission state; inspect privately; nothing sent")
+        (Math/max 0 (- interval-ms (- now (get prior :sentAt)))))))
+  (defasync dispatch (host root home ident operation)
+    (let* ((fs (get host :fs)) (path (get host :path)) (library (get host :lockLibrary))
+           (directory (Common/private_directory host (js-call path :join (Common/state_directory host root) "send-admission")))
+           (key (target-key (physical-path host home) ident)) (lock-file (js-call path :join directory (str key ".lock")))
+           (state-file (js-call path :join directory (str key ".json"))) (fd nil) (locked (not t)) (reserved (not t)))
+      (Common/require_control library "send-guard-unavailable" "Native send lock unavailable; nothing sent")
+      (assert-plain-chain host lock-file) (assert-plain-chain host state-file)
+      (try
+        (setq fd (js-call fs :openSync lock-file "a" 384))
+        (let ((info (js-call fs :fstatSync fd)))
+          (Common/require_control (and (js-call info :isFile) (= (get info :uid) (js-call (get host :process) :getuid))
+            (= (bit-and (get info :mode) 63) 0)) "unsafe-file" "Send lock must be private and owned by current user"))
+        (Common/require_control (= (js-call (get library :symbols) :flock fd 6) 0)
+          "send-in-flight" "Another sender is delivering to this Codex conversation; merge updates and inspect the original result; no automatic retry")
+        (setq locked t)
+        (let ((now (clock host)) (prior (if (attributes host state-file) (read-json host (Common/private_file host state-file)) nil)))
+          (when prior
+            (let ((remaining (remaining-ms prior now)))
+              (Common/require_control (<= remaining 0) "send-backpressure"
+                (str "Codex recently accepted or may have received an input; merge pending updates, read the original result, and wait for a natural boundary (minimum interval "
+                  (Math/ceil (/ remaining 1000)) "s); not queued; no automatic retry"))))
+          (write-json host state-file (js-object :schemaVersion 1 :sentAt now :delivery "unknown"))
+          (setq reserved t)
+          (let ((value (await (funcall operation))))
+            (write-json host state-file (js-object :schemaVersion 1 :sentAt (clock host) :delivery (get value :delivery "unknown"))) value))
+        (catch error
+          (when reserved
+            (if (js-call (js-array "not-sent" "rejected") :includes (get error :delivery))
+              (js-call fs :rmSync state-file (js-object :force t))
+              (try (write-json host state-file (js-object :schemaVersion 1 :sentAt (clock host) :delivery "unknown")) (catch ignored nil))))
+          (throw error))
+        (finally
+          (when locked (js-call (get library :symbols) :flock fd 8))
+          (unless (nil? fd) (js-call fs :closeSync fd))))))
+  (export interval-ms clock target-key remaining-ms dispatch))

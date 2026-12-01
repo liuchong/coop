@@ -1,0 +1,19 @@
+(module coop.storage.lock
+  (import "../host/contracts.eli" require-capability)
+  (import "../host/bun.eli" assert-plain-chain)
+  (import "../errors.eli" ensure)
+  (defun with-lock (host lock-path operation)
+    (require-capability host "fileLock")
+    (assert-plain-chain host lock-path)
+    (let* ((fs (get host :fs)) (library (get host :lockLibrary)) (fd nil) (locked (not t)))
+      (js-call fs :mkdirSync (js-call (get host :path) :dirname lock-path)
+        (js-object :recursive t :mode 448))
+      (try
+        (setq fd (js-call fs :openSync lock-path "a" 384))
+        (ensure (= (js-call (get library :symbols) :flock fd 6) 0) "lock_busy" "Another writer holds the lock")
+        (setq locked t)
+        (funcall operation)
+        (finally
+          (when locked (js-call (get library :symbols) :flock fd 8))
+          (when fd (js-call fs :closeSync fd))))))
+  (export with-lock))

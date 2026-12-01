@@ -1,0 +1,6 @@
+(module coop.errors
+  (defun fail (code message &optional details)
+    (throw (js-object :code code :message message :details details)))
+  (defun ensure (condition code message)
+    (unless condition (fail code message)))
+  (export fail ensure))

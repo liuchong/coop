@@ -1,0 +1,28 @@
+{
+  "sourceRoot": ".",
+  "entries": [
+    "src/main.eli",
+    "src/app-tools-main.eli",
+    "src/remote/antigravity.eli",
+    "src/remote/cursor.eli",
+    "src/remote/opencode.eli",
+    "tests/agents/antigravity.eli",
+    "tests/agents/codex.eli",
+    "tests/agents/command-code.eli",
+    "tests/agents/cursor.eli",
+    "tests/agents/delivery.eli",
+    "tests/agents/extra.eli",
+    "tests/agents/fake-agent.eli",
+    "tests/agents/fixture.eli",
+    "tests/agents/identity.eli",
+    "tests/agents/integration.eli",
+    "tests/agents/native-web.eli",
+    "tests/agents/runtime.eli",
+    "tests/agents/send-gate.eli",
+    "tests/agents/unit.eli",
+    "tests/agents/work.eli"
+  ],
+  "outDir": "build/compiled",
+  "portableEntries": [],
+  "cache": false
+}

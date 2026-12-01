@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI 工作组"
+  short_description: "配置多成员、活进程与固定会话绑定、组内角色和多对多协作，分清工程推进与最终验收"
+  default_prompt: "使用 $workgroup，按当前授权配置成员、角色及固定会话，明确工程推进、最终验收和用户汇总责任，复用 Agent Control 多对多协作并闭环交付。"
+policy:
+  allow_implicit_invocation: true

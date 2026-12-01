@@ -1,0 +1,6 @@
+interface:
+  display_name: "节省协作额度"
+  short_description: "省额度模式：减少多 AI 协作的无效唤醒、重复阅读和汇报，保留有效信息、工程控制和质量验收"
+  default_prompt: "省额度模式。使用 $quota-aware-collaboration，优先节省当前 AI 的额度；简洁、直白、朴实，保留有效信息、必要协作和最终质量验收。"
+policy:
+  allow_implicit_invocation: true

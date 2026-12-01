@@ -1,0 +1,3102 @@
+{
+  "schemaVersion": 1,
+  "commands": {
+    "catalog": {
+      "options": {},
+      "positionals": []
+    },
+    "launches": {
+      "options": {
+        "--tool": {
+          "dest": "tool",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "agy",
+            "aider",
+            "amp",
+            "antigravity",
+            "auggie",
+            "claude",
+            "codex",
+            "command-code",
+            "continue",
+            "copilot",
+            "cursor",
+            "dsh",
+            "gemini",
+            "goose",
+            "kimi",
+            "kimi-legacy",
+            "opencode",
+            "openhands",
+            "pi",
+            "qoder",
+            "qwen",
+            "trae",
+            "vscode",
+            "windsurf",
+            "zed"
+          ]
+        },
+        "--check": {
+          "dest": "check",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        }
+      },
+      "positionals": []
+    },
+    "launch-plan": {
+      "options": {
+        "--recipe": {
+          "dest": "recipe",
+          "required": true,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex-desktop",
+            "cursor-desktop",
+            "claude-desktop",
+            "opencode-desktop",
+            "antigravity-desktop",
+            "dsh-desktop",
+            "kimi-desktop",
+            "kimi-chat-desktop",
+            "codex-tui",
+            "codex-resume",
+            "cursor-tui",
+            "cursor-resume",
+            "claude-tui",
+            "claude-resume",
+            "opencode-tui",
+            "opencode-resume",
+            "agy-tui",
+            "agy-resume",
+            "pi-tui",
+            "pi-resume",
+            "kimi-tui",
+            "kimi-resume",
+            "kimi-legacy-tui",
+            "kimi-legacy-resume",
+            "copilot-tui",
+            "copilot-resume",
+            "gemini-tui",
+            "gemini-resume",
+            "qwen-tui",
+            "qwen-resume",
+            "command-code-tui",
+            "command-code-resume",
+            "codex-exec",
+            "claude-print",
+            "pi-print",
+            "gemini-print",
+            "qwen-print",
+            "kimi-print",
+            "kimi-legacy-print",
+            "copilot-print",
+            "cursor-print",
+            "agy-print",
+            "opencode-run",
+            "command-code-print",
+            "dsh-headless",
+            "codex-managed",
+            "cursor-managed",
+            "kimi-managed",
+            "copilot-managed",
+            "pi-managed",
+            "agy-managed",
+            "gemini-managed",
+            "qwen-managed",
+            "goose-managed",
+            "kimi-legacy-managed",
+            "gemini-managed-legacy",
+            "opencode-managed",
+            "command-code-managed",
+            "claude-stream",
+            "agy-stream",
+            "codex-app-server",
+            "pi-rpc",
+            "kimi-web",
+            "kimi-legacy-web",
+            "dsh-web",
+            "opencode-serve",
+            "opencode-web",
+            "qwen-http",
+            "opencode-attach",
+            "dsh-tui-profile",
+            "aider-cli",
+            "amp-cli",
+            "auggie-cli",
+            "openhands-cli",
+            "continue-cli",
+            "goose-cli",
+            "windsurf-desktop",
+            "trae-desktop",
+            "qoder-desktop",
+            "vscode-desktop",
+            "zed-desktop"
+          ]
+        },
+        "--cwd": {
+          "dest": "cwd",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--binary": {
+          "dest": "binary",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--app": {
+          "dest": "app",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--session": {
+          "dest": "session",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--port": {
+          "dest": "port",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--check": {
+          "dest": "check",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        }
+      },
+      "positionals": []
+    },
+    "models": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": true,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex-cli",
+            "antigravity",
+            "opencode",
+            "managed",
+            "agy"
+          ]
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 15,
+          "kind": "float"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--service-file": {
+          "dest": "service_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "usage": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": true,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex-cli",
+            "antigravity",
+            "opencode",
+            "managed",
+            "agy"
+          ]
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 15,
+          "kind": "float"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        }
+      },
+      "positionals": []
+    },
+    "discover": {
+      "options": {
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "list": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--service-file": {
+          "dest": "service_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "probe": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--service-file": {
+          "dest": "service_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "read": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--service-file": {
+          "dest": "service_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "send": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--message": {
+          "dest": "message",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--message-file": {
+          "dest": "message_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--mode": {
+          "dest": "mode",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "steer",
+            "start",
+            "queue"
+          ]
+        },
+        "--expect-title": {
+          "dest": "expect_title",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--no-tools": {
+          "dest": "no_tools",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--variant": {
+          "dest": "variant",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--service-file": {
+          "dest": "service_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "create": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--message": {
+          "dest": "message",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--message-file": {
+          "dest": "message_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--title": {
+          "dest": "title",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--service-file": {
+          "dest": "service_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--variant": {
+          "dest": "variant",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "register": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--title": {
+          "dest": "title",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--service-file": {
+          "dest": "service_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--expect-title": {
+          "dest": "expect_title",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "projects": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "wait": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "pending": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "respond": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--request-id": {
+          "dest": "request_id",
+          "required": true,
+          "default": null,
+          "kind": "text"
+        },
+        "--result-json": {
+          "dest": "result_json",
+          "required": true,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "stop": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web",
+            "command-code"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "config": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "configure": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex",
+            "cursor",
+            "claude",
+            "opencode",
+            "antigravity",
+            "agy",
+            "managed",
+            "kimi-desktop",
+            "kimi-web",
+            "dsh-desktop",
+            "dsh-web"
+          ]
+        },
+        "--ref": {
+          "dest": "ref",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--manifest": {
+          "dest": "manifest",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--data-home": {
+          "dest": "data_home",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--before": {
+          "dest": "before",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--socket": {
+          "dest": "socket",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--endpoint": {
+          "dest": "endpoint",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-file": {
+          "dest": "auth_file",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--window-id": {
+          "dest": "window_id",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--server-key": {
+          "dest": "server_key",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--directory": {
+          "dest": "directory",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--project-id": {
+          "dest": "project_id",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--caller-thread": {
+          "dest": "caller_thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--codex-transport": {
+          "dest": "codex_transport",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "owner",
+            "app-tools"
+          ]
+        },
+        "--thinking": {
+          "dest": "thinking",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ]
+        },
+        "--scope": {
+          "dest": "scope",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "history",
+            "desktop",
+            "desktop-open"
+          ]
+        },
+        "--allow-inspector": {
+          "dest": "allow_inspector",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        },
+        "--limit": {
+          "dest": "limit",
+          "required": false,
+          "default": 100,
+          "kind": "int"
+        },
+        "--after": {
+          "dest": "after",
+          "required": false,
+          "default": 0,
+          "kind": "int"
+        },
+        "--marker": {
+          "dest": "marker",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--model": {
+          "dest": "model",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--config-id": {
+          "dest": "config_id",
+          "required": true,
+          "default": null,
+          "kind": "text"
+        },
+        "--value-json": {
+          "dest": "value_json",
+          "required": true,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "codex-bridge": {
+      "options": {
+        "--registry": {
+          "dest": "registry",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--pid": {
+          "dest": "pid",
+          "required": false,
+          "default": null,
+          "kind": "int"
+        },
+        "--ttl": {
+          "dest": "ttl",
+          "required": false,
+          "default": 3600,
+          "kind": "float"
+        },
+        "--timeout": {
+          "dest": "timeout",
+          "required": false,
+          "default": 10,
+          "kind": "float"
+        }
+      },
+      "positionals": [
+        {
+          "dest": "action",
+          "required": true,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "serve",
+            "status",
+            "stop"
+          ]
+        }
+      ]
+    },
+    "setup-cursor": {
+      "options": {
+        "--database": {
+          "dest": "database",
+          "required": false,
+          "default": {
+            "homeRelative": "Library/Application Support/Cursor/User/globalStorage/state.vscdb"
+          },
+          "kind": "text"
+        },
+        "--apply": {
+          "dest": "apply",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--restart": {
+          "dest": "restart",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        }
+      },
+      "positionals": []
+    },
+    "inspector-build": {
+      "options": {},
+      "positionals": []
+    },
+    "serve": {
+      "options": {
+        "--profile": {
+          "dest": "profile",
+          "required": true,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "codex-cli",
+            "cursor-cli",
+            "kimi",
+            "copilot",
+            "pi",
+            "agy",
+            "acp-custom",
+            "gemini",
+            "qwen",
+            "goose",
+            "command-code"
+          ]
+        },
+        "--cwd": {
+          "dest": "cwd",
+          "required": true,
+          "default": null,
+          "kind": "text"
+        },
+        "--ttl": {
+          "dest": "ttl",
+          "required": false,
+          "default": 3600,
+          "kind": "float"
+        },
+        "--argv-json": {
+          "dest": "argv_json",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--auth-method": {
+          "dest": "auth_method",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "install": {
+      "options": {
+        "--apply": {
+          "dest": "apply",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--home": {
+          "dest": "home",
+          "required": false,
+          "default": {
+            "home": true
+          },
+          "kind": "text"
+        }
+      },
+      "positionals": []
+    },
+    "setup-opencode": {
+      "options": {
+        "--apply": {
+          "dest": "apply",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        },
+        "--restart": {
+          "dest": "restart",
+          "required": false,
+          "default": false,
+          "kind": "flag"
+        }
+      },
+      "positionals": []
+    },
+    "identity": {
+      "options": {
+        "--provider": {
+          "dest": "provider",
+          "required": false,
+          "default": "codex",
+          "kind": "text",
+          "choices": [
+            "codex"
+          ]
+        },
+        "--thread": {
+          "dest": "thread",
+          "required": false,
+          "default": null,
+          "kind": "text"
+        },
+        "--program": {
+          "dest": "program",
+          "required": false,
+          "default": null,
+          "kind": "text",
+          "choices": [
+            "Codex App",
+            "Codex CLI",
+            "Codex IDE"
+          ]
+        }
+      },
+      "positionals": []
+    }
+  }
+}

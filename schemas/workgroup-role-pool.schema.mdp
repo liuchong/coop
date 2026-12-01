@@ -1,0 +1,30 @@
+- mds: "0.1"
+- mdp: "1.0"
+- title: 工作组职责池
+
+# Sections
+
+| name | kind | required | min_rows | additional |
+| --- | --- | --- | --- | --- |
+| Pool | object | true |  | false |
+| Roles | list | true | 1 | false |
+
+# Pool
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| id | string | true |  | 1 |  |
+| activation | string | true | explicit-workgroup | 1 |  |
+| purpose | string | true |  | 1 |  |
+
+# Roles
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| id | string | true |  | 1 |  |
+| name | string | true |  | 1 |  |
+| purpose | string | true |  | 1 |  |
+| when | string | true |  | 1 |  |
+| duties | string | true |  | 1 |  |
+| acceptance | string | true |  | 1 |  |
+| methods | string | true |  | 1 |  |

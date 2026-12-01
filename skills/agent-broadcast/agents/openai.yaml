@@ -1,0 +1,6 @@
+interface:
+  display_name: "跨工具对话广播"
+  short_description: "通知所有本机 AI 工具的工作对话，让暂停或离线对话恢复后补读，并按会话去重核收"
+  default_prompt: "使用 $agent-broadcast，将获准的消息跨工具广播给当前工作对话，并保留持久广播供暂停或离线对话恢复时补读。"
+policy:
+  allow_implicit_invocation: true

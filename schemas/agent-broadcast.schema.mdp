@@ -1,0 +1,27 @@
+- mds: "0.1"
+- mdp: "1.0"
+- title: 跨工具持久广播
+
+# Sections
+
+| name | kind | required | min_rows | additional |
+| --- | --- | --- | --- | --- |
+| Broadcast | object | true | | false |
+| Targets | list | false | 1 | false |
+
+# Broadcast
+
+| name | type | required | enum | min_len |
+| --- | --- | --- | --- | --- |
+| id | string | true | | 1 |
+| topic | string | true | | 1 |
+| revision | string | true | | 1 |
+| scope | string | true | all,targets | |
+| instruction | string | true | | 1 |
+
+# Targets
+
+| name | type | required | min_len |
+| --- | --- | --- | --- |
+| tool | string | true | 1 |
+| session_id | string | true | 1 |

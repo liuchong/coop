@@ -1,0 +1,2539 @@
+{
+  "schemaVersion": 1,
+  "tools": {
+    "codex-desktop": {
+      "binaries": [
+        "codex"
+      ],
+      "mode": "existing-conditional",
+      "transport": "native App Tools UDS with Desktop-owned tasks",
+      "limitation": "Desktop is default: projects/list/create/register/send/read/wait, native title and saved-project readback; native creation uses saved project roots and submits its first turn once. Existing probe/read/send/wait use native owner IPC directly, without a relay. App Tools project/creation management may require an authenticated codex-bridge endpoint bootstrapped from a Codex host; no AI or precreated tasks. Native peer authorization remains enabled. Explicit history retains legacy IPC.",
+      "docs": "https://learn.chatgpt.com/docs/app-server",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "codex-cli": {
+      "binaries": [
+        "codex"
+      ],
+      "mode": "managed",
+      "transport": "app-server stdio",
+      "limitation": "New managed process; resume history does not attach another running TUI.",
+      "docs": "https://learn.chatgpt.com/docs/app-server",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models",
+          "usage"
+        ],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "cursor-desktop": {
+      "binaries": [
+        "cursor"
+      ],
+      "mode": "existing",
+      "transport": "native local repository through temporary loopback Inspector; explicit manifest selects experimental Bridge",
+      "limitation": "macOS; explicit --allow-inspector; known local single-folder workspace; list/probe/create/read/send; busy refuses send; model/steer selectors unsupported; no stable public Desktop API.",
+      "docs": "https://cursor.com/docs/cli/acp",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "cursor-cli": {
+      "binaries": [
+        "agent"
+      ],
+      "mode": "managed",
+      "transport": "ACP stdio",
+      "limitation": "agent acp is a new process, independent of Desktop.",
+      "docs": "https://cursor.com/docs/cli/acp",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models/config on exact managed session; requires native selectors"
+        ],
+        "selectionAdapter": "configure on advertised model/thinking/context selectors; Pi model/effort",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "claude-code": {
+      "binaries": [
+        "claude"
+      ],
+      "mode": "existing",
+      "transport": "cross-session inbox UDS",
+      "limitation": "Only running sessions advertising an inbox; write is unconfirmed delivery.",
+      "docs": "https://code.claude.com/docs/en/cross-session-messaging",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "claude-desktop": {
+      "binaries": [],
+      "mode": "existing-conditional",
+      "transport": "Code inbox if advertised",
+      "limitation": "Consumer Chat/Cowork are not Claude Code. No inbox means no proven live control; account errors cannot be bypassed.",
+      "docs": "https://code.claude.com/docs/en/desktop",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "opencode-desktop": {
+      "binaries": [
+        "opencode"
+      ],
+      "mode": "existing",
+      "transport": "Official service registration, HTTP API and native desktop GUI plugin",
+      "limitation": "Desktop-open membership comes from exact native window/server tabs; backend history does not establish creation origin.",
+      "docs": "https://opencode.ai/docs/server/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models"
+        ],
+        "selectionAdapter": "send --model",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "opencode-server": {
+      "binaries": [
+        "opencode"
+      ],
+      "mode": "existing",
+      "transport": "Official service registration and HTTP API",
+      "limitation": "Desktop-open membership comes from exact native window/server tabs; backend history does not establish creation origin.",
+      "docs": "https://opencode.ai/docs/server/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models"
+        ],
+        "selectionAdapter": "send --model",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "antigravity-desktop": {
+      "binaries": [],
+      "mode": "existing",
+      "transport": "private Connect HTTPS RPC",
+      "limitation": "macOS Desktop process-owned backend; native create/list/send/read. Existing CDP opt-in for loaded window contexts and rendering; private version-sensitive protocol.",
+      "docs": "https://www.antigravity.google/docs/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models",
+          "usage"
+        ],
+        "selectionAdapter": "send --model",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "agy": {
+      "binaries": [
+        "agy"
+      ],
+      "mode": "managed",
+      "transport": "native stream-json plus stored SQLite history",
+      "limitation": "Standalone CLI installation and namespace. Managed live receiver supports create/send/read/resume; no automatic CSRF discovery for arbitrary existing native TUI. CLI index mirrors desktop summaries: filter app_data_dir.",
+      "docs": "https://www.antigravity.google/docs/cli/headless/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models"
+        ],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "pi": {
+      "binaries": [
+        "pi"
+      ],
+      "mode": "managed",
+      "transport": "Pi RPC stdio",
+      "limitation": "New pi --mode rpc process; no generic attachment to an existing TUI.",
+      "docs": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/rpc.md",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models/config on exact managed session; requires native selectors"
+        ],
+        "selectionAdapter": "configure on advertised model/thinking/context selectors; Pi model/effort",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "kimi": {
+      "binaries": [
+        "kimi",
+        "kimi-cli"
+      ],
+      "mode": "managed",
+      "transport": "ACP stdio",
+      "limitation": "kimi acp starts a new process; installed legacy kimi-cli may differ.",
+      "docs": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/ides",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models/config on exact managed session; requires native selectors"
+        ],
+        "selectionAdapter": "configure on advertised model/thinking/context selectors; Pi model/effort",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "kimi-desktop": {
+      "binaries": [],
+      "mode": "existing",
+      "transport": "native Work control.v1 authenticated WebSocket RPC",
+      "limitation": "macOS Desktop-owned daimon: discover/list/probe/create/send/read; client-origin Work history only, not consumer Chat or confirmed window Tabs. No CDP/restart required.",
+      "docs": "",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "doubao-desktop": {
+      "binaries": [],
+      "mode": "unsupported",
+      "transport": "no accepted persistent existing receiver",
+      "limitation": "Current research requires a CDP restart route; excluded from supported existing-instance control.",
+      "docs": "",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "qianwen-desktop": {
+      "binaries": [],
+      "mode": "unsupported",
+      "transport": "internal Mojo and stored history only",
+      "limitation": "Local Work history can be inspected separately; no verified external local create/send receiver. Qwen Code CLI is a different product form.",
+      "docs": "",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "kimi-web": {
+      "binaries": [
+        "kimi"
+      ],
+      "mode": "existing",
+      "transport": "native REST HTTP plus owned instance registry",
+      "limitation": "Existing Web only: discover/list/create/send/read; persistent native token; ordinary TUI has no proven inbox.",
+      "docs": "https://www.kimi.com/code/docs/en/kimi-code-cli/reference/server-api.html",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "create/send --model on exact session; native catalog validation",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "dsh-desktop": {
+      "binaries": [],
+      "mode": "existing",
+      "transport": "native Host Typert HTTP RPC",
+      "limitation": "macOS exact desktop Host child/listener and authority-bound cookie. Backend history is not an open tab; legacy migration is refused.",
+      "docs": "",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "create/send --model on exact session; native catalog validation",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "dsh-web": {
+      "binaries": [
+        "dsh"
+      ],
+      "mode": "existing",
+      "transport": "native Web legacy or Typert HTTP RPC",
+      "limitation": "Process/package/listener discovery; list/create/send/read. Per-instance auth and model credentials may differ from Desktop; history is shared.",
+      "docs": "",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "create/send --model on exact session; native catalog validation",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "copilot": {
+      "binaries": [
+        "copilot"
+      ],
+      "mode": "managed",
+      "transport": "ACP stdio",
+      "limitation": "copilot --acp; check installed version supports it.",
+      "docs": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models/config on exact managed session; requires native selectors"
+        ],
+        "selectionAdapter": "configure on advertised model/thinking/context selectors; Pi model/effort",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "gemini": {
+      "binaries": [
+        "gemini"
+      ],
+      "mode": "managed",
+      "transport": "ACP stdio",
+      "limitation": "Documented launcher; installed version/auth must match. Does not attach an existing TUI.",
+      "docs": "https://geminicli.com/docs/cli/cli-reference/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models/config on exact managed session; requires native selectors"
+        ],
+        "selectionAdapter": "configure on advertised model/thinking/context selectors; Pi model/effort",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "qwen": {
+      "binaries": [
+        "qwen"
+      ],
+      "mode": "managed",
+      "transport": "ACP stdio",
+      "limitation": "Documented launcher; installed version/auth must match. Does not attach an existing TUI.",
+      "docs": "https://qwenlm.github.io/qwen-code-docs/en/developers/architecture/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models/config on exact managed session; requires native selectors"
+        ],
+        "selectionAdapter": "configure on advertised model/thinking/context selectors; Pi model/effort",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "goose": {
+      "binaries": [
+        "goose"
+      ],
+      "mode": "managed",
+      "transport": "ACP stdio",
+      "limitation": "Documented launcher; installed version/auth must match. Does not attach an existing TUI.",
+      "docs": "https://goose.vcorp.ai/docs/gdk/acp/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models/config on exact managed session; requires native selectors"
+        ],
+        "selectionAdapter": "configure on advertised model/thinking/context selectors; Pi model/effort",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    },
+    "claude-managed": {
+      "binaries": [
+        "claude"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "Use official Agent SDK for long-lived stream input; this skill exposes live inbox instead.",
+      "docs": "https://platform.claude.com/docs/en/agent-sdk/overview",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "command-code": {
+      "binaries": [
+        "commandcode"
+      ],
+      "mode": "history+managed",
+      "transport": "native-v3+acp",
+      "limitation": "Read-only native history plus named local ACP brokers; no arbitrary running TUI/Desktop attach, no verified ACP title setter.",
+      "docs": "https://commandcode.ai/docs/acp",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "managed ACP session config"
+        ],
+        "selectionAdapter": "managed configure using advertised configOptions",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "aider": {
+      "binaries": [
+        "aider"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "--message is a separate CLI run, not injection into another running terminal.",
+      "docs": "https://aider.chat/docs/usage/scripting.html",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "amp": {
+      "binaries": [
+        "amp"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "No live injection adapter in this skill; use vendor CLI/SDK after checking docs.",
+      "docs": "https://ampcode.com/manual",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "auggie": {
+      "binaries": [
+        "auggie"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "Inventory only; no proven attachment to existing IDE conversation.",
+      "docs": "https://docs.augmentcode.com/cli/overview",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "openhands": {
+      "binaries": [
+        "openhands"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "Remote SDK/API requires separately configured endpoint; not auto-discovered here.",
+      "docs": "https://docs.openhands.dev/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "cline": {
+      "binaries": [
+        "cline"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "IDE extension session requires an explicit supported extension API; inventory only.",
+      "docs": "https://docs.cline.bot/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "roo-code": {
+      "binaries": [],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "IDE extension inventory only; shared VS Code history is not a live receiver.",
+      "docs": "https://docs.roocode.com/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "continue": {
+      "binaries": [
+        "cn"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "IDE and cn CLI are separate runtimes; no validated existing chat API here.",
+      "docs": "https://docs.continue.dev/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "windsurf": {
+      "binaries": [
+        "windsurf"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "Inventory only; IDE IPC is not automatically a chat submission API.",
+      "docs": "https://docs.windsurf.com/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "trae": {
+      "binaries": [
+        "trae"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "Inventory only; no validated existing desktop chat endpoint.",
+      "docs": "https://docs.trae.ai/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "qoder": {
+      "binaries": [
+        "qoder"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "Inventory only; no validated desktop attach endpoint.",
+      "docs": "https://docs.qoder.com/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "vscode": {
+      "binaries": [
+        "code"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "Editor CLI opens files/windows; does not generally send to Copilot/Cline conversations.",
+      "docs": "https://code.visualstudio.com/docs/editor/command-line",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "zed": {
+      "binaries": [
+        "zed"
+      ],
+      "mode": "inventory",
+      "transport": "inventory",
+      "limitation": "ACP host, not universal access to another window’s agent sessions.",
+      "docs": "https://zed.dev/docs/ai/external-agents",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [],
+        "selectionAdapter": "not-unified; see native API matrix",
+        "universalQuotaOrContextControl": false
+      }
+    },
+    "acp-custom": {
+      "binaries": [],
+      "mode": "managed",
+      "transport": "ACP custom",
+      "limitation": "Caller supplies argv JSON for a genuine ACP stdio agent; new managed process.",
+      "docs": "https://agentclientprotocol.com/",
+      "modelControls": {
+        "reference": "references/model-controls.md",
+        "metadataAdapter": [
+          "models/config on exact managed session; requires native selectors"
+        ],
+        "selectionAdapter": "configure on advertised model/thinking/context selectors; Pi model/effort",
+        "universalQuotaOrContextControl": false,
+        "accountQuotaAdapter": false
+      }
+    }
+  },
+  "profiles": {
+    "codex-cli": [
+      "codex",
+      [
+        "codex",
+        "app-server"
+      ]
+    ],
+    "cursor-cli": [
+      "acp",
+      [
+        "agent",
+        "acp"
+      ]
+    ],
+    "kimi": [
+      "acp",
+      [
+        "kimi",
+        "acp"
+      ]
+    ],
+    "copilot": [
+      "acp",
+      [
+        "copilot",
+        "--acp"
+      ]
+    ],
+    "pi": [
+      "pi",
+      [
+        "pi",
+        "--mode",
+        "rpc"
+      ]
+    ],
+    "agy": [
+      "agy",
+      [
+        "agy",
+        "--input-format",
+        "stream-json",
+        "--output-format",
+        "stream-json"
+      ]
+    ],
+    "acp-custom": [
+      "acp",
+      null
+    ],
+    "gemini": [
+      "acp",
+      [
+        "gemini",
+        "--acp"
+      ]
+    ],
+    "qwen": [
+      "acp",
+      [
+        "qwen",
+        "--acp"
+      ]
+    ],
+    "goose": [
+      "acp",
+      [
+        "goose",
+        "acp"
+      ]
+    ],
+    "command-code": [
+      "acp",
+      [
+        "commandcode",
+        "--no-auto-update",
+        "acp"
+      ]
+    ]
+  },
+  "recipes": {
+    "codex-desktop": {
+      "id": "codex-desktop",
+      "tool": "codex",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": "codex",
+      "inputKind": null,
+      "note": "Bundle ID must identify the coding app; starting it does not create a chat.",
+      "apps": [
+        "Codex",
+        "ChatGPT"
+      ],
+      "bundleIds": [
+        "com.openai.codex"
+      ]
+    },
+    "cursor-desktop": {
+      "id": "cursor-desktop",
+      "tool": "cursor",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": "cursor",
+      "inputKind": null,
+      "note": "Normal startup; native control can temporarily open owned loopback Inspector with --allow-inspector. Explicit experimental Bridge remains separately configured.",
+      "apps": [
+        "Cursor"
+      ],
+      "bundleIds": [
+        "com.todesktop.230313mzl4w4u92"
+      ]
+    },
+    "claude-desktop": {
+      "id": "claude-desktop",
+      "tool": "claude",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": "claude",
+      "inputKind": null,
+      "note": "Starting the app does not select Code or create a native Code inbox.",
+      "apps": [
+        "Claude"
+      ],
+      "bundleIds": [
+        "com.anthropic.claudefordesktop"
+      ]
+    },
+    "opencode-desktop": {
+      "id": "opencode-desktop",
+      "tool": "opencode",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": "opencode",
+      "inputKind": null,
+      "note": "Packaged sidecar is not the globally installed CLI version.",
+      "apps": [
+        "OpenCode"
+      ],
+      "bundleIds": [
+        "ai.opencode.desktop"
+      ]
+    },
+    "antigravity-desktop": {
+      "id": "antigravity-desktop",
+      "tool": "antigravity",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": "antigravity",
+      "inputKind": null,
+      "note": "Standalone agy is a separate CLI installation and namespace.",
+      "apps": [
+        "Antigravity"
+      ],
+      "bundleIds": [
+        "com.google.antigravity"
+      ]
+    },
+    "dsh-desktop": {
+      "id": "dsh-desktop",
+      "tool": "dsh",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": "dsh-desktop",
+      "inputKind": null,
+      "note": "Own Host/profile; discover the dynamic listener after startup.",
+      "apps": [
+        "DeepSeek Harness"
+      ],
+      "bundleIds": [
+        "com.deepseek.dsh"
+      ]
+    },
+    "kimi-desktop": {
+      "id": "kimi-desktop",
+      "tool": "kimi",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": "kimi-desktop",
+      "inputKind": null,
+      "note": "Kimi Chat and Work share the App; only the existing Work daimon is controlled by kimi-desktop, independently from Code Web.",
+      "apps": [
+        "Kimi"
+      ],
+      "bundleIds": [
+        "com.moonshot.kimichat"
+      ]
+    },
+    "kimi-chat-desktop": {
+      "id": "kimi-chat-desktop",
+      "tool": "kimi",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": "kimi-desktop",
+      "inputKind": null,
+      "note": "Legacy recipe ID; the App includes Work. Use kimi-desktop for the native Work receiver.",
+      "apps": [
+        "Kimi"
+      ],
+      "bundleIds": [
+        "com.moonshot.kimichat"
+      ]
+    },
+    "codex-tui": {
+      "id": "codex-tui",
+      "tool": "codex",
+      "form": "tui",
+      "binaries": [
+        "codex"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "codex-resume": {
+      "id": "codex-resume",
+      "tool": "codex",
+      "form": "resume",
+      "binaries": [
+        "codex"
+      ],
+      "args": [
+        "resume",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "resume"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "cursor-tui": {
+      "id": "cursor-tui",
+      "tool": "cursor",
+      "form": "tui",
+      "binaries": [
+        "agent",
+        "cursor-agent"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "cursor-resume": {
+      "id": "cursor-resume",
+      "tool": "cursor",
+      "form": "resume",
+      "binaries": [
+        "agent",
+        "cursor-agent"
+      ],
+      "args": [
+        "--resume",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--resume"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "claude-tui": {
+      "id": "claude-tui",
+      "tool": "claude",
+      "form": "tui",
+      "binaries": [
+        "claude"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "claude-resume": {
+      "id": "claude-resume",
+      "tool": "claude",
+      "form": "resume",
+      "binaries": [
+        "claude"
+      ],
+      "args": [
+        "--resume",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--resume"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "opencode-tui": {
+      "id": "opencode-tui",
+      "tool": "opencode",
+      "form": "tui",
+      "binaries": [
+        "opencode"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "opencode-resume": {
+      "id": "opencode-resume",
+      "tool": "opencode",
+      "form": "resume",
+      "binaries": [
+        "opencode"
+      ],
+      "args": [
+        "--session",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--session"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "agy-tui": {
+      "id": "agy-tui",
+      "tool": "agy",
+      "form": "tui",
+      "binaries": [
+        "agy"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "agy-resume": {
+      "id": "agy-resume",
+      "tool": "agy",
+      "form": "resume",
+      "binaries": [
+        "agy"
+      ],
+      "args": [
+        "--conversation",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--conversation"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "pi-tui": {
+      "id": "pi-tui",
+      "tool": "pi",
+      "form": "tui",
+      "binaries": [
+        "pi"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "pi-resume": {
+      "id": "pi-resume",
+      "tool": "pi",
+      "form": "resume",
+      "binaries": [
+        "pi"
+      ],
+      "args": [
+        "--session",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--session"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-tui": {
+      "id": "kimi-tui",
+      "tool": "kimi",
+      "form": "tui",
+      "binaries": [
+        "kimi"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-resume": {
+      "id": "kimi-resume",
+      "tool": "kimi",
+      "form": "resume",
+      "binaries": [
+        "kimi"
+      ],
+      "args": [
+        "--session",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--session"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-legacy-tui": {
+      "id": "kimi-legacy-tui",
+      "tool": "kimi-legacy",
+      "form": "tui",
+      "binaries": [
+        "kimi-cli"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-legacy-resume": {
+      "id": "kimi-legacy-resume",
+      "tool": "kimi-legacy",
+      "form": "resume",
+      "binaries": [
+        "kimi-cli"
+      ],
+      "args": [
+        "--session",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--session"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "copilot-tui": {
+      "id": "copilot-tui",
+      "tool": "copilot",
+      "form": "tui",
+      "binaries": [
+        "copilot"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "copilot-resume": {
+      "id": "copilot-resume",
+      "tool": "copilot",
+      "form": "resume",
+      "binaries": [
+        "copilot"
+      ],
+      "args": [
+        "--resume={session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--resume"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "gemini-tui": {
+      "id": "gemini-tui",
+      "tool": "gemini",
+      "form": "tui",
+      "binaries": [
+        "gemini"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "gemini-resume": {
+      "id": "gemini-resume",
+      "tool": "gemini",
+      "form": "resume",
+      "binaries": [
+        "gemini"
+      ],
+      "args": [
+        "--resume",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--resume"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "qwen-tui": {
+      "id": "qwen-tui",
+      "tool": "qwen",
+      "form": "tui",
+      "binaries": [
+        "qwen"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "qwen-resume": {
+      "id": "qwen-resume",
+      "tool": "qwen",
+      "form": "resume",
+      "binaries": [
+        "qwen"
+      ],
+      "args": [
+        "--resume",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--resume"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "command-code-tui": {
+      "id": "command-code-tui",
+      "tool": "command-code",
+      "form": "tui",
+      "binaries": [
+        "commandcode"
+      ],
+      "args": [
+        "--no-auto-update"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "A new terminal process. It is not an inbox for another running TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "command-code-resume": {
+      "id": "command-code-resume",
+      "tool": "command-code",
+      "form": "resume",
+      "binaries": [
+        "commandcode"
+      ],
+      "args": [
+        "--no-auto-update",
+        "--resume",
+        "{session}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--resume"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit local history resume in a new process; does not attach the original live process.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "codex-exec": {
+      "id": "codex-exec",
+      "tool": "codex",
+      "form": "headless",
+      "binaries": [
+        "codex"
+      ],
+      "args": [
+        "exec",
+        "--json",
+        "-"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "exec",
+        "--help"
+      ],
+      "requires": [
+        "--json"
+      ],
+      "provider": null,
+      "inputKind": "stdin-text",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "claude-print": {
+      "id": "claude-print",
+      "tool": "claude",
+      "form": "headless",
+      "binaries": [
+        "claude"
+      ],
+      "args": [
+        "-p",
+        "--output-format",
+        "json"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": "stdin-text",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "pi-print": {
+      "id": "pi-print",
+      "tool": "pi",
+      "form": "headless",
+      "binaries": [
+        "pi"
+      ],
+      "args": [
+        "--print"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--print"
+      ],
+      "provider": null,
+      "inputKind": "stdin-text",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "gemini-print": {
+      "id": "gemini-print",
+      "tool": "gemini",
+      "form": "headless",
+      "binaries": [
+        "gemini"
+      ],
+      "args": [
+        "--prompt",
+        "{prompt}",
+        "--output-format",
+        "json"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--prompt",
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "qwen-print": {
+      "id": "qwen-print",
+      "tool": "qwen",
+      "form": "headless",
+      "binaries": [
+        "qwen"
+      ],
+      "args": [
+        "--prompt",
+        "{prompt}",
+        "--output-format",
+        "json"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--prompt",
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-print": {
+      "id": "kimi-print",
+      "tool": "kimi",
+      "form": "headless",
+      "binaries": [
+        "kimi"
+      ],
+      "args": [
+        "--prompt",
+        "{prompt}",
+        "--output-format",
+        "json"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--prompt",
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-legacy-print": {
+      "id": "kimi-legacy-print",
+      "tool": "kimi-legacy",
+      "form": "headless",
+      "binaries": [
+        "kimi-cli"
+      ],
+      "args": [
+        "--print",
+        "--prompt",
+        "{prompt}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--print",
+        "--prompt"
+      ],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "copilot-print": {
+      "id": "copilot-print",
+      "tool": "copilot",
+      "form": "headless",
+      "binaries": [
+        "copilot"
+      ],
+      "args": [
+        "--prompt",
+        "{prompt}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--prompt"
+      ],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "cursor-print": {
+      "id": "cursor-print",
+      "tool": "cursor",
+      "form": "headless",
+      "binaries": [
+        "agent"
+      ],
+      "args": [
+        "--print",
+        "{prompt}",
+        "--output-format",
+        "json"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--print",
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "agy-print": {
+      "id": "agy-print",
+      "tool": "agy",
+      "form": "headless",
+      "binaries": [
+        "agy"
+      ],
+      "args": [
+        "--print",
+        "{prompt}",
+        "--output-format",
+        "json"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--print",
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "opencode-run": {
+      "id": "opencode-run",
+      "tool": "opencode",
+      "form": "headless",
+      "binaries": [
+        "opencode"
+      ],
+      "args": [
+        "run",
+        "--format",
+        "json",
+        "{prompt}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "run",
+        "--help"
+      ],
+      "requires": [
+        "--format"
+      ],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "command-code-print": {
+      "id": "command-code-print",
+      "tool": "command-code",
+      "form": "headless",
+      "binaries": [
+        "commandcode"
+      ],
+      "args": [
+        "--no-auto-update",
+        "--print",
+        "{prompt}",
+        "--output-format",
+        "json"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--print",
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "dsh-headless": {
+      "id": "dsh-headless",
+      "tool": "dsh",
+      "form": "headless",
+      "binaries": [
+        "dsh"
+      ],
+      "args": [
+        "--profile",
+        "headless",
+        "{prompt}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--profile",
+        "headless",
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": "prompt-argument",
+      "note": "Starts a new local inference run when executed with input; no existing-instance delivery claim.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "codex-managed": {
+      "id": "codex-managed",
+      "tool": "codex",
+      "form": "managed",
+      "binaries": [
+        "codex"
+      ],
+      "args": [
+        "app-server"
+      ],
+      "profile": "codex-cli",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "app-server"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground broker; create/resume and send are separate protocol requests.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "cursor-managed": {
+      "id": "cursor-managed",
+      "tool": "cursor",
+      "form": "managed",
+      "binaries": [
+        "agent"
+      ],
+      "args": [
+        "acp"
+      ],
+      "profile": "cursor-cli",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground broker; create/resume and send are separate protocol requests.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-managed": {
+      "id": "kimi-managed",
+      "tool": "kimi",
+      "form": "managed",
+      "binaries": [
+        "kimi"
+      ],
+      "args": [
+        "acp"
+      ],
+      "profile": "kimi",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground broker; create/resume and send are separate protocol requests.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "copilot-managed": {
+      "id": "copilot-managed",
+      "tool": "copilot",
+      "form": "managed",
+      "binaries": [
+        "copilot"
+      ],
+      "args": [
+        "--acp"
+      ],
+      "profile": "copilot",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground broker; create/resume and send are separate protocol requests.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "pi-managed": {
+      "id": "pi-managed",
+      "tool": "pi",
+      "form": "managed",
+      "binaries": [
+        "pi"
+      ],
+      "args": [
+        "--mode",
+        "rpc"
+      ],
+      "profile": "pi",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--mode",
+        "rpc"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground broker; create/resume and send are separate protocol requests.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "agy-managed": {
+      "id": "agy-managed",
+      "tool": "agy",
+      "form": "managed",
+      "binaries": [
+        "agy"
+      ],
+      "args": [
+        "--input-format",
+        "stream-json",
+        "--output-format",
+        "stream-json"
+      ],
+      "profile": "agy",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--input-format",
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground broker; create/resume and send are separate protocol requests.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "gemini-managed": {
+      "id": "gemini-managed",
+      "tool": "gemini",
+      "form": "managed",
+      "binaries": [
+        "gemini"
+      ],
+      "args": [
+        "--acp"
+      ],
+      "profile": "gemini",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground broker; create/resume and send are separate protocol requests.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "qwen-managed": {
+      "id": "qwen-managed",
+      "tool": "qwen",
+      "form": "managed",
+      "binaries": [
+        "qwen"
+      ],
+      "args": [
+        "--acp"
+      ],
+      "profile": "qwen",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground broker; create/resume and send are separate protocol requests.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "goose-managed": {
+      "id": "goose-managed",
+      "tool": "goose",
+      "form": "managed",
+      "binaries": [
+        "goose"
+      ],
+      "args": [
+        "acp"
+      ],
+      "profile": "goose",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground broker; create/resume and send are separate protocol requests.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-legacy-managed": {
+      "id": "kimi-legacy-managed",
+      "tool": "kimi-legacy",
+      "form": "managed",
+      "binaries": [
+        "kimi-cli"
+      ],
+      "args": [
+        "acp"
+      ],
+      "profile": "acp-custom",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit ACP launcher override. Installed help plus a successful initialize are required; not an existing-TUI attachment.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "gemini-managed-legacy": {
+      "id": "gemini-managed-legacy",
+      "tool": "gemini",
+      "form": "managed",
+      "binaries": [
+        "gemini"
+      ],
+      "args": [
+        "--experimental-acp"
+      ],
+      "profile": "acp-custom",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--experimental-acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit ACP launcher override. Installed help plus a successful initialize are required; not an existing-TUI attachment.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "opencode-managed": {
+      "id": "opencode-managed",
+      "tool": "opencode",
+      "form": "managed",
+      "binaries": [
+        "opencode"
+      ],
+      "args": [
+        "acp"
+      ],
+      "profile": "acp-custom",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Explicit ACP launcher override. Installed help plus a successful initialize are required; not an existing-TUI attachment.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "command-code-managed": {
+      "id": "command-code-managed",
+      "tool": "command-code",
+      "form": "managed",
+      "binaries": [
+        "commandcode"
+      ],
+      "args": [
+        "--no-auto-update",
+        "acp"
+      ],
+      "profile": "command-code",
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "acp"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "New owned foreground CommandCode ACP broker; native session IDs/history shared with terminal. No existing-TUI/Desktop attach.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "claude-stream": {
+      "id": "claude-stream",
+      "tool": "claude",
+      "form": "protocol",
+      "binaries": [
+        "claude"
+      ],
+      "args": [
+        "-p",
+        "--verbose",
+        "--input-format",
+        "stream-json",
+        "--output-format",
+        "stream-json"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--input-format",
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": "native-stream-json",
+      "note": "New caller-owned stream process; use the official Agent SDK for native input/permissions. No managed profile here.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "agy-stream": {
+      "id": "agy-stream",
+      "tool": "agy",
+      "form": "protocol",
+      "binaries": [
+        "agy"
+      ],
+      "args": [
+        "--input-format",
+        "stream-json",
+        "--output-format",
+        "stream-json"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--input-format",
+        "--output-format"
+      ],
+      "provider": null,
+      "inputKind": "native-stream-json",
+      "note": "Native line-based turns; prefer agy-managed for a registry and lifecycle ownership.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "codex-app-server": {
+      "id": "codex-app-server",
+      "tool": "codex",
+      "form": "protocol",
+      "binaries": [
+        "codex"
+      ],
+      "args": [
+        "app-server"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "app-server",
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": "native-app-server",
+      "note": "New local stdio App Server, not the desktop IPC. Use codex-managed for a broker.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "pi-rpc": {
+      "id": "pi-rpc",
+      "tool": "pi",
+      "form": "protocol",
+      "binaries": [
+        "pi"
+      ],
+      "args": [
+        "--mode",
+        "rpc"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [
+        "--mode"
+      ],
+      "provider": null,
+      "inputKind": "native-pi-rpc",
+      "note": "New JSONL RPC process, not a transport attached to an old TUI.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-web": {
+      "id": "kimi-web",
+      "tool": "kimi",
+      "form": "web",
+      "binaries": [
+        "kimi"
+      ],
+      "args": [
+        "web",
+        "--no-open",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "{port}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "web",
+        "--help"
+      ],
+      "requires": [
+        "--no-open",
+        "--port"
+      ],
+      "provider": "kimi-web",
+      "inputKind": null,
+      "note": "TS Kimi Code native registry/token; do not substitute legacy Web.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "kimi-legacy-web": {
+      "id": "kimi-legacy-web",
+      "tool": "kimi-legacy",
+      "form": "web",
+      "binaries": [
+        "kimi-cli"
+      ],
+      "args": [
+        "web",
+        "--no-open",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "{port}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "web",
+        "--help"
+      ],
+      "requires": [
+        "--no-open",
+        "--port"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Python legacy Web uses a different API/default port; no existing-instance adapter promised.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "dsh-web": {
+      "id": "dsh-web",
+      "tool": "dsh",
+      "form": "web",
+      "binaries": [
+        "dsh"
+      ],
+      "args": [
+        "web",
+        "--no-open",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "{port}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "web",
+        "--help"
+      ],
+      "requires": [
+        "--no-open",
+        "--port"
+      ],
+      "provider": "dsh-web",
+      "inputKind": null,
+      "note": "Web profile needs its own model credentials; do not borrow Desktop credentials.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "opencode-serve": {
+      "id": "opencode-serve",
+      "tool": "opencode",
+      "form": "server",
+      "binaries": [
+        "opencode"
+      ],
+      "args": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "{port}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "serve",
+        "--help"
+      ],
+      "requires": [
+        "--hostname",
+        "--port"
+      ],
+      "provider": "opencode",
+      "inputKind": null,
+      "note": "HTTP backend only; native password stays in the environment/private auth file.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "opencode-web": {
+      "id": "opencode-web",
+      "tool": "opencode",
+      "form": "web",
+      "binaries": [
+        "opencode"
+      ],
+      "args": [
+        "web",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "{port}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "web",
+        "--help"
+      ],
+      "requires": [
+        "--hostname",
+        "--port"
+      ],
+      "provider": "opencode",
+      "inputKind": null,
+      "note": "Native web command may open a browser; use opencode-serve when no window should open.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "qwen-http": {
+      "id": "qwen-http",
+      "tool": "qwen",
+      "form": "web",
+      "binaries": [
+        "qwen"
+      ],
+      "args": [
+        "serve",
+        "--http-bridge",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "{port}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "serve",
+        "--help"
+      ],
+      "requires": [
+        "--http-bridge",
+        "--port"
+      ],
+      "provider": null,
+      "inputKind": null,
+      "note": "Experimental local HTTP bridge; startup method only, no session adapter here.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "opencode-attach": {
+      "id": "opencode-attach",
+      "tool": "opencode",
+      "form": "attach",
+      "binaries": [
+        "opencode"
+      ],
+      "args": [
+        "attach",
+        "{endpoint}"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "attach",
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "New terminal client attaches an existing verified local backend; select session separately, without creating a replacement backend.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "dsh-tui-profile": {
+      "id": "dsh-tui-profile",
+      "tool": "dsh",
+      "form": "tui",
+      "binaries": [
+        "dsh"
+      ],
+      "args": [
+        "--profile",
+        "tui"
+      ],
+      "profile": null,
+      "helpArgs": [
+        "--profile",
+        "tui",
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Profile-dependent; the installed package may not provide a tui profile. Never auto-install plugins to make this work.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "aider-cli": {
+      "id": "aider-cli",
+      "tool": "aider",
+      "form": "cli",
+      "binaries": [
+        "aider"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Native CLI entry only; consult this exact installed version before adding prompts, resume flags or protocol options.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "amp-cli": {
+      "id": "amp-cli",
+      "tool": "amp",
+      "form": "cli",
+      "binaries": [
+        "amp"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Native CLI entry only; consult this exact installed version before adding prompts, resume flags or protocol options.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "auggie-cli": {
+      "id": "auggie-cli",
+      "tool": "auggie",
+      "form": "cli",
+      "binaries": [
+        "auggie"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Native CLI entry only; consult this exact installed version before adding prompts, resume flags or protocol options.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "openhands-cli": {
+      "id": "openhands-cli",
+      "tool": "openhands",
+      "form": "cli",
+      "binaries": [
+        "openhands"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Native CLI entry only; consult this exact installed version before adding prompts, resume flags or protocol options.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "continue-cli": {
+      "id": "continue-cli",
+      "tool": "continue",
+      "form": "cli",
+      "binaries": [
+        "cn"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Native CLI entry only; consult this exact installed version before adding prompts, resume flags or protocol options.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "goose-cli": {
+      "id": "goose-cli",
+      "tool": "goose",
+      "form": "cli",
+      "binaries": [
+        "goose"
+      ],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Native CLI entry only; consult this exact installed version before adding prompts, resume flags or protocol options.",
+      "apps": [],
+      "bundleIds": []
+    },
+    "windsurf-desktop": {
+      "id": "windsurf-desktop",
+      "tool": "windsurf",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Editor startup only; no universal IDE Agent session receiver or chat creation claim.",
+      "apps": [
+        "Windsurf"
+      ],
+      "bundleIds": []
+    },
+    "trae-desktop": {
+      "id": "trae-desktop",
+      "tool": "trae",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Editor startup only; no universal IDE Agent session receiver or chat creation claim.",
+      "apps": [
+        "Trae"
+      ],
+      "bundleIds": []
+    },
+    "qoder-desktop": {
+      "id": "qoder-desktop",
+      "tool": "qoder",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Editor startup only; no universal IDE Agent session receiver or chat creation claim.",
+      "apps": [
+        "Qoder"
+      ],
+      "bundleIds": []
+    },
+    "vscode-desktop": {
+      "id": "vscode-desktop",
+      "tool": "vscode",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Editor startup only; no universal IDE Agent session receiver or chat creation claim.",
+      "apps": [
+        "Visual Studio Code"
+      ],
+      "bundleIds": []
+    },
+    "zed-desktop": {
+      "id": "zed-desktop",
+      "tool": "zed",
+      "form": "desktop",
+      "binaries": [],
+      "args": [],
+      "profile": null,
+      "helpArgs": [
+        "--help"
+      ],
+      "requires": [],
+      "provider": null,
+      "inputKind": null,
+      "note": "Editor startup only; no universal IDE Agent session receiver or chat creation claim.",
+      "apps": [
+        "Zed"
+      ],
+      "bundleIds": []
+    }
+  }
+}

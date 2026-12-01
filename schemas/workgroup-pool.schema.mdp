@@ -1,0 +1,37 @@
+- mds: "0.1"
+- mdp: "1.0"
+- title: 工作组成员配置池
+
+# Sections
+
+| name | kind | required | min_rows | additional |
+| --- | --- | --- | --- | --- |
+| Pool | object | true |  | false |
+| Profiles | list | true | 1 | false |
+
+# Pool
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| id | string | true |  | 1 |  |
+| activation | string | true | explicit-workgroup | 1 |  |
+| purpose | string | true |  | 1 |  |
+| context_default | string | true | recommended-default | 1 |  |
+| start_policy | string | true | separate-authorized-setup | 1 |  |
+| fast | bool | true | "false" |  |  |
+| subagents | bool | true | "false" |  |  |
+
+# Profiles
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| id | string | true |  | 1 |  |
+| tool | string | true |  | 1 |  |
+| surface | string | true | desktop,cli,headless | 1 |  |
+| provider_id | string | true |  | 1 |  |
+| model_id | string | true |  | 1 |  |
+| reasoning_kind | string | true | reasoning-effort,model-variant,thinking-level,native-default | 1 | native-default 与 default 配对 |
+| reasoning | string | true | high,default | 1 | default 仅适用于明确声明原生默认档的成员配置 |
+| context_policy | string | true | recommended-default,explicit | 1 |  |
+| context_tokens | any | true |  |  | 默认 null；explicit 为正整数，激活前核实 |
+| alternative_family | string | true |  | 1 |  |

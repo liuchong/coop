@@ -1,0 +1,22 @@
+# Pool
+
+- id: workgroup-roles
+- activation: explicit-workgroup
+- purpose: 按任务选择的职责预设；不绑定模型，不自动启动成员
+
+# Roles
+
+| id | name | purpose | when | duties | acceptance | methods |
+| --- | --- | --- | --- | --- | --- | --- |
+| coordinator | 协调者 | 保持用户意图与全局目标 | 需要用户入口、可选 Goal 归属或兜底协调 | 传达有效要求，跟进全局缺口，按分工协调；不自动接管工程细节 | 原始目标和授权完整传达，责任与未完项有归属 | agent-control,workgroup |
+| requirements-analyst | 需求分析员 | 澄清真实问题和完成标准 | 需求存在含混或夹带未经核实的 AI 分析 | 提纯现象、目标、约束、证据和必要问题；不擅扩功能 | 可施工的明确需求与验收条件 | agent-control,workgroup |
+| engineering-lead | 工程负责人 | 组织实际设计实现和整合 | 多项任务需要分配、依赖治理和收敛 | 划清写权和接口，推进关键路径，核收交回并安排下一项，可承担主要编码 | 主线交付闭环且计划、依赖和实际成果一致 | agent-control,workgroup |
+| project-manager | 项目管理者 | 保持计划、依赖和推进节奏 | 有真实跨成员协调工作 | 维护既有计划与里程碑，发现停滞并解阻，不制造重复报告或审批 | 责任明确，偏差及时治理，状态可查 | agent-control,workgroup |
+| backend-developer | 后端开发者 | 完整实现已分配后端功能 | 当前阶段有明确后端施工范围 | 按有效设计实现逻辑、接口和接线，交回整合条件，遵守三段式 | 分配范围按当前阶段真实完成 | agent-control,workgroup |
+| frontend-developer | 前端开发者 | 完整实现已分配界面与交互 | 当前阶段有明确前端施工范围 | 按有效设计实现交互、状态和接口接线，交回整合条件 | 分配范围按当前阶段真实完成 | agent-control,workgroup |
+| specialist | 攻坚专家 | 解决已定位的关键难点 | 确有阻塞或专门技术问题 | 核事实和最小必要证据，给出并完成获准解决方案，不扩成无关重构 | 真实难点解除并交回限制与证据 | agent-control,workgroup |
+| reviewer | 审核者 | 独立核查当前阶段产物 | 已到适用审核阶段且具备同一候选输入 | 对照需求、设计和实现给出可行动发现，避免无变化反复审查 | 具体发现与证据闭环，未知边界清楚 | agent-control,workgroup |
+| acceptance-owner | 验收员 | 对原要求给最终交付判断 | 需要功能验收或最终兜底核收 | 沿同一候选与真实证据逐项核收，失败留缺口，不把自报当通过 | 全部当前必要条件满足才确认完成 | agent-control,workgroup |
+| assistant | 助理 | 完成明确且有价值的辅助工作 | 有独立、不冲突并确能加速的任务 | 按规格准备资料或实现明确事项，及时交回，不自行扩大判断和范围 | 指定产物与验收符合要求 | agent-control,workgroup |
+
+methods 是已安装 Skill 名称引用，不是执行命令；按当前任务需要加载。测试相关方法不改变 bulk-development 的阶段顺序。角色可兼任；最终独立审核不能由同一对话换一个角色名冒充第二人。

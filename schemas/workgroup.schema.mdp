@@ -1,0 +1,73 @@
+- mds: "0.1"
+- mdp: "1.0"
+- title: 工作组记录或未启动模板
+
+# Sections
+
+| name | kind | required | min_rows | additional |
+| --- | --- | --- | --- | --- |
+| Group | object | true |  | false |
+| Governance | object | true |  | false |
+| Members | list | true | 1 | false |
+| Progress | object | true |  | false |
+| WorkItems | list | false | 1 | false |
+
+# Group
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| id | string | true |  | 1 |  |
+| name | string | true |  | 1 | 全组共用的任务名称，默认沿用第一个对话名字；角色后缀不写在这里 |
+| example | bool | true |  |  |  |
+| state | string | true | prepared,bound,active,waiting,blocked,completed,retired | 1 |  |
+| objective | string | true |  | 1 |  |
+| authorization_ref | string | true |  | 1 |  |
+| task_ref | string | true |  | 1 |  |
+| auto_start | bool | true | "false" |  |  |
+
+# Governance
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| coordinator | any | true |  |  | 可选参与者 ID |
+| engineering_lead | string | true |  | 1 |  |
+| acceptance_owner | string | true |  | 1 |  |
+| user_reporter | string | true |  | 1 |  |
+| goal_owner | any | true |  |  |  |
+| goal_ref | any | true |  |  |  |
+
+# Members
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| participant_id | string | true |  | 1 |  |
+| profile_id | string | true |  | 1 |  |
+| binding_ref | any | true |  |  | prepared 可为 null；bound/active 须有可读记录 |
+| role_binding_ref | any | true |  |  |  |
+| state | string | true | prepared,bound,active,waiting,offline,blocked,retired | 1 |  |
+
+# Progress
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| entry_ref | string | true |  | 1 |  |
+| phase | string | true | preparation,implementation,integration,protection,delivery | 1 |  |
+| visibility | string | true | L0,L1,L2,L3 | 1 |  |
+| interval_minutes | any | true |  |  | 非周期档可 null；周期值为正数，不产生定时器 |
+| next_action | string | true |  | 1 |  |
+
+# WorkItems
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| id | string | true |  | 1 |  |
+| objective | string | true |  | 1 |  |
+| owner | string | true |  | 1 |  |
+| acceptance_owner | string | true |  | 1 |  |
+| stage | string | true | preparation,implementation,integration,protection,delivery | 1 |  |
+| input_ref | string | true |  | 1 |  |
+| ownership_ref | string | true |  | 1 |  |
+| output | string | true |  | 1 |  |
+| acceptance | string | true |  | 1 |  |
+| state | string | true | unassigned,ready,accepted,in_progress,returned,verified,blocked,cancelled | 1 |  |
+| next_owner | string | true |  | 1 |  |

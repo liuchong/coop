@@ -1,0 +1,6 @@
+interface:
+  display_name: "本机 AI Agent 会话控制"
+  short_description: "控制本机桌面、CLI/Web 会话；跨对话消息统一 Identity，不涉及云端 Agent"
+  default_prompt: "使用 $agent-control，无特殊要求必须使用桌面版；先只读定位本机原生会话，再通过非 UI 接口执行已授权操作并核验。允许必要 Bridge 和正常重启；重启前保留受影响对话状态，重启后向原对话回复并沿原 ID 续接。每条跨 AI 消息先附统一七字段 Identity；不涉及云端 Cloud Agent。"
+policy:
+  allow_implicit_invocation: true

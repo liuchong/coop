@@ -1,0 +1,37 @@
+# RoleBinding
+
+- id: engineer-roles
+- group_id: example-workgroup
+- participant_id: engineer
+- example: true
+- state: prepared
+- authorization_ref: <本任务范围与当前有效要求>
+- task_ref: <唯一需求和施工入口>
+- extra_prompt_ref: null
+
+# Roles
+
+| role_id | source_ref | purpose_in_this_task |
+| --- | --- | --- |
+| engineering-lead | skills/workgroup/resources/role-pool.mdp | <组织当前工程实现与交付> |
+| backend-developer | skills/workgroup/resources/role-pool.mdp | <示例岗位，按实际替换> |
+
+# Instructions
+
+| id | instruction | output |
+| --- | --- | --- |
+| responsibility | <当前任务中负责什么，何时参与，与谁配合> | 明确职责和下一责任人 |
+| boundary | <已授权范围、有效设计和禁止动作> | 保留真实边界，不由角色自授新权限 |
+| ownership | <文件/模块/符号与接口归属，真实依赖> | 无冲突的完整施工任务 |
+| stages | 沿当前 bulk-development 阶段，不提前测试或重复预审 | 本阶段完整产物及真实验收边界 |
+| returns | 结果交回指定核收者，实质计划与接口变化同步工程负责人 | 有产物、有证据、有剩余及下一动作 |
+
+# Methods
+
+| skill | path |
+| --- | --- |
+| bulk-development | skills/bulk-development/SKILL.md |
+| clean-development | skills/clean-development/SKILL.md |
+| project-visibility | skills/project-visibility/SKILL.md |
+
+角色可引用现有 ROLE 的职责和方法，实际工具/模型由参与者绑定决定。按真实任务补齐占位符；本示例不是已投递提示词，不增加权限、测试或后台任务。

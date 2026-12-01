@@ -1,0 +1,21 @@
+# Identity
+
+- program: <真实发送宿主及形态>
+- model: <已核实模型>
+- reasoning: <已核实档位或明确未知>
+- context: <真实配置或明确未知>
+- session: <发送对话真实名称>
+- session_id: "<发送对话原生ID>"
+- session_log: <原生日志定位>
+
+# Broadcast
+
+- id: example-rule-update
+- topic: collaboration-rules
+- revision: "<已安装的提交或内容散列>"
+- scope: all
+- instruction: 在当前工作自然边界重读 本项目的 AGENTS.md 及本次更新的具体规则或 Skill 并按原授权采用；保持原任务、模型和暂停状态，采用后核收此广播。
+
+此处写本次实质变化、需要读取的具体安装入口及适用范围。实际发布前填写真实值，不直接发送模板。无需向发送方另发回执的回执。
+
+仅当 scope 改为 targets 时，增加 Targets 表，列出 tool 与 session_id；全局 all 广播不携带收件人清单或私密项目内容。

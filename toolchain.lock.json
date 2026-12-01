@@ -1,0 +1,722 @@
+{
+  "schemaVersion": 1,
+  "compilerPackage": "eliscript",
+  "compilerVersion": "0.1.3",
+  "sourceRevision": "8204dd9403c117d5e133cbbda74b65936313ace4",
+  "compilerFiles": [
+    {
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "bin/eliscript-build",
+      "sha256": "3a84eb7a456036ce054e9c69857a51a7cfbc31a6c6bf9afaf28c04e75361850c"
+    },
+    {
+      "path": "bootstrap/host/build.mjs",
+      "sha256": "e422e8c0d300a853b4d72da78ca1a05ea3e2cf787c4a6e492d258d1de083f44c"
+    },
+    {
+      "path": "bootstrap/host/bun.mjs",
+      "sha256": "4de6bbd5c470d7c3c4a9190d4d23e9bf689ff833dbeb7e76143cb7714e908029"
+    },
+    {
+      "path": "bootstrap/host/check-cli-ground.mjs",
+      "sha256": "957f3a3928eb8ab31c714baba1422095e9769d3c3872a303fcef9fd619070d8c"
+    },
+    {
+      "path": "bootstrap/host/check-cli.mjs",
+      "sha256": "312ed7a7119c15f360eccd58692b213b79818ee3cb2562c055db606ebf923642"
+    },
+    {
+      "path": "bootstrap/host/eliscript-cli.mjs",
+      "sha256": "5817cd277ea7988d28c3e1968ce4bd11b2769236226fe555b931393a965a78c6"
+    },
+    {
+      "path": "bootstrap/host/evaluation-cli.mjs",
+      "sha256": "e3783372ed9c7faeaab7dce013dd28186c5256c85fab74605ea46cf2438fea5b"
+    },
+    {
+      "path": "bootstrap/host/evaluation.mjs",
+      "sha256": "2efb69d4bfe8a2237c43181e8d6f44311e8a7ef76b1e11b58e0534d97a9a2b59"
+    },
+    {
+      "path": "bootstrap/host/format-cli.mjs",
+      "sha256": "9cdd6547967e008b1640d4d70b73691471cb217c7bca9000e7c8d43f1db303e9"
+    },
+    {
+      "path": "bootstrap/host/project-cli-ground.mjs",
+      "sha256": "de2bdb6815200e508993204877c2bf19115de84612b8a84d7519d917b914b78e"
+    },
+    {
+      "path": "bootstrap/host/project-cli.mjs",
+      "sha256": "e9426cf733259459ef7daba6397d708a0dfd1a775e3e74791ef3e0e19f1a7f3c"
+    },
+    {
+      "path": "bootstrap/host/project-ground.mjs",
+      "sha256": "ef7db77f647faa53307a8c30f297b065f678205083adbf0febbe6441dfd62795"
+    },
+    {
+      "path": "bootstrap/host/project.mjs",
+      "sha256": "a7d03e834d8d548d7918daf68712b7df1caedf096ae5914048d611f1c1b1cd63"
+    },
+    {
+      "path": "bootstrap/host/watch-cli.mjs",
+      "sha256": "cc61fddadf713daf4574c1d97c0358b5a2732e2bea1e2b7c9bc113646ff0aaae"
+    },
+    {
+      "path": "bootstrap/host/watch.mjs",
+      "sha256": "39bed17f390ac8de6f30cedcc4a8156c7fd9fb81fa3d3abd673b12b9c1225a04"
+    },
+    {
+      "path": "dist/bootstrap/analyzer.mjs",
+      "sha256": "98bfad41ab52cbd68236423bdbf0f7dcefdce0c9d747b95964e3cb528cfd62fa"
+    },
+    {
+      "path": "dist/bootstrap/compiler.mjs",
+      "sha256": "6a4b5e07914e73e81785f144f95d1ecc5cecfd120f78d37592be90b579481e6c"
+    },
+    {
+      "path": "dist/bootstrap/emitter.mjs",
+      "sha256": "34974693b9b8c14ea4c218f650d8455797c46ff9bdbe4d4fb3c02c7c8d4cdeef"
+    },
+    {
+      "path": "dist/bootstrap/expander.mjs",
+      "sha256": "41137c04e8c209b892952b3157a0db1a4a49b65ec19adc7809dff13b205b528c"
+    },
+    {
+      "path": "dist/bootstrap/formatter.mjs",
+      "sha256": "4ccec24c2bef3507b369b446c82a39318a1467ecee1ad50ead5da61662f1c1a9"
+    },
+    {
+      "path": "dist/bootstrap/ir.mjs",
+      "sha256": "0c353dd7ee13b3cf7b3a542112712ba02301b8d7f995be8a1cae31e18a787452"
+    },
+    {
+      "path": "dist/bootstrap/lower.mjs",
+      "sha256": "a3b88450c7ca0c08a887806fe20e70dd1cc34d237870c0056f990b5906208899"
+    },
+    {
+      "path": "dist/bootstrap/project.mjs",
+      "sha256": "a6861cabde3917a3d5c20cf7ad23d2474932ef4edfb5337eb496af53fc8cdae0"
+    },
+    {
+      "path": "dist/bootstrap/reader.mjs",
+      "sha256": "c39393ae52cea92e024b39b354b37f47131eae5598aef3c97337c5a432e9ee7f"
+    },
+    {
+      "path": "dist/bootstrap/source-map.mjs",
+      "sha256": "ab1a03aa3383e2849fb7e829c2d10ce73d683d4efb76ab6f30a86f26b83fb3b5"
+    },
+    {
+      "path": "dist/bootstrap/symbol.mjs",
+      "sha256": "5c956b9389999ef334b40875fa81dfaefa8533a1059604d0200718fe82e4703f"
+    },
+    {
+      "path": "dist/bootstrap/syntax.mjs",
+      "sha256": "005740f986cf97bba5f3907d6cf44054c94e9beb146598b751c49ed8654eec90"
+    },
+    {
+      "path": "dist/bootstrap/transient-analysis.mjs",
+      "sha256": "3493883562cc29e3221ace08365e704fe6cf956141aeb7306dee615721b62350"
+    },
+    {
+      "path": "dist/runtime/array-text.mjs",
+      "sha256": "d790f27e748a6a0e91fa39642d8c0c3b2c35fa3d0a83b80fdc48517eb4ea20b5"
+    },
+    {
+      "path": "dist/runtime/errors.mjs",
+      "sha256": "0cc9cb65d37d89811f6b2bb246de3935e7dc45e8fd8733d7f6fc64e4c2b7dd63"
+    },
+    {
+      "path": "dist/runtime/lisp.mjs",
+      "sha256": "0255dddc7be0072423f2e1c3f32a46eeb8fed40ac7032960c63bf940f1bcddc3"
+    },
+    {
+      "path": "dist/runtime/lisp/async-lowering.mjs",
+      "sha256": "3e19d019b2d4a330e104cf996b219712cff453144825c7fd5fc9eb7e1cab007c"
+    },
+    {
+      "path": "dist/runtime/lisp/async-runtime.mjs",
+      "sha256": "f18cf4df55064a7cc5c7d5359dc4467815a7c1936a20c912885673c3f3993361"
+    },
+    {
+      "path": "dist/runtime/lisp/builtins.mjs",
+      "sha256": "bc6bea133a8d0547d26e7aac7202d8fbdbb2ffb28e218e04c7eecb3ed236c0b3"
+    },
+    {
+      "path": "dist/runtime/lisp/cli.mjs",
+      "sha256": "ab4021e1ebcee7084a5bc9cf18005a54b9387d0b46931e3fe215c56f2b237d69"
+    },
+    {
+      "path": "dist/runtime/lisp/compiler.mjs",
+      "sha256": "f171a553d06efd0802c09195c0e3b6089a7f91aa04b9bf07c0180921a7db06da"
+    },
+    {
+      "path": "dist/runtime/lisp/core.mjs",
+      "sha256": "5d33d843f29454615d90469c218aea62f2b65248ffca1841fb3ae35ed29aa05a"
+    },
+    {
+      "path": "dist/runtime/lisp/evaluator.mjs",
+      "sha256": "16413a3931a53e9cfadb59fcedc8fb4743600747e45fdeb4e8acb74b31e8db4a"
+    },
+    {
+      "path": "dist/runtime/lisp/extensions.mjs",
+      "sha256": "057c7e1f42b2af87a8c53f92e49e9d039cf50874358114a40cc62205a5c5c064"
+    },
+    {
+      "path": "dist/runtime/lisp/host-io.mjs",
+      "sha256": "e3cc782958f3ca353780f44308021b23957c27c9aac112a3bdfe5c1afd6423ad"
+    },
+    {
+      "path": "dist/runtime/lisp/io-worker.mjs",
+      "sha256": "1cff490ae127119c44f1abcc29699c4b32d499ee57dc7283547231221096ef09"
+    },
+    {
+      "path": "dist/runtime/lisp/keymap.mjs",
+      "sha256": "efeceadb96be5fd57f66ce2f48402b67bb412baee6338a7412f5d77dd2114f1a"
+    },
+    {
+      "path": "dist/runtime/lisp/macros-forms.mjs",
+      "sha256": "366530a2fb2b18724790b3e16b6b7d8ff1b052902bb686370d1234bce5819238"
+    },
+    {
+      "path": "dist/runtime/lisp/reader-format.mjs",
+      "sha256": "783161ba79a68c51d8ff545c1935bc03317dfddc7d7235efe7453d0366a32b5c"
+    },
+    {
+      "path": "dist/runtime/lisp/regexp-buffer.mjs",
+      "sha256": "b939b2f10d3249a41214a9c1ca4b37eccfaa626afc8c7bf05ce3cc2dfc826d06"
+    },
+    {
+      "path": "dist/runtime/math.mjs",
+      "sha256": "e4e8aabec787a8f511d5b4990e9a293dbd58c00065d28c8271fc6a35f4f410e4"
+    },
+    {
+      "path": "dist/runtime/number-radix.mjs",
+      "sha256": "2445937e8c21cd572618efd7fe6ea76a690cb6293c09b6078f56a5fa41744849"
+    },
+    {
+      "path": "dist/runtime/prelude.mjs",
+      "sha256": "58863998664aa27738c91aae7dbfcfccaf38ff5ba535f7f0a671f258b1416729"
+    },
+    {
+      "path": "dist/runtime/primitives.mjs",
+      "sha256": "e21de2b336faacae7c7c8c17a0c1c2d218f5d54c58ad7665c7bc9bfcecf24ccd"
+    },
+    {
+      "path": "dist/runtime/unicode-case-data.mjs",
+      "sha256": "2c9e4383e23a945f90b0efdbd86d79bae9717dadfac411d2dd22e7b219e7c784"
+    },
+    {
+      "path": "dist/runtime/unicode-case.mjs",
+      "sha256": "b960a5ea8ba7aaf3dbd6d5299fd3f24d0e4029d456923f4aeb595bd460852e2b"
+    },
+    {
+      "path": "package.json",
+      "sha256": "50a759f5c81f0727fa250b00dba5af0856599e2d4d091be5344be899fb3d26b0"
+    },
+    {
+      "path": "platform/browser.mjs",
+      "sha256": "366c4dd83f0729df535357ea5f5a5f1c080a28cbd71f664bee19f0850058dbee"
+    },
+    {
+      "path": "platform/http.mjs",
+      "sha256": "4ee3f24e8aa6c6a766d381547aa86a6febce9cc40aff8db8f4e223c98912d912"
+    },
+    {
+      "path": "platform/worker.mjs",
+      "sha256": "8a5e17b81e09e04b57a19490a198e74be3fa32e3d5bb27765f5ae0b0fc16eaf6"
+    },
+    {
+      "path": "runtime/array-text.mjs",
+      "sha256": "d790f27e748a6a0e91fa39642d8c0c3b2c35fa3d0a83b80fdc48517eb4ea20b5"
+    },
+    {
+      "path": "runtime/binding.mjs",
+      "sha256": "b0e3150d88b53535e2ec59f2215424835ed7c4e93c428ade91b25ecffa71c1e8"
+    },
+    {
+      "path": "runtime/core/collection-internals.mjs",
+      "sha256": "3f750d0ceecf594ba37874a0f882ba00c5f4958a2045c20421dea5f74614fe56"
+    },
+    {
+      "path": "runtime/core/collection.mjs",
+      "sha256": "a86ec69354eae496d1b9db805ca89c28ecd99944c487586c83ee660c8db9811b"
+    },
+    {
+      "path": "runtime/core/data-text.mjs",
+      "sha256": "769ff62494ddbd2d3bef2d8fca4346a23d6364a58ca39a3af3f0ef438760f5cd"
+    },
+    {
+      "path": "runtime/core/data.mjs",
+      "sha256": "40155ef16171bc119322ada3fec83627b72d3985c00f39f9969f0bb51c8e8bc9"
+    },
+    {
+      "path": "runtime/core/identifier.mjs",
+      "sha256": "b7712d07d8737f988aa342e69585c6823cf0b53e4ab380b1ae50ac95adf2dfda"
+    },
+    {
+      "path": "runtime/core/lazy-sequence.mjs",
+      "sha256": "4d5415696c903302a7c3d41958be7c7c1b593a559b574adf9c7a87d4c7b33f21"
+    },
+    {
+      "path": "runtime/core/list-internals.mjs",
+      "sha256": "55fc4c06fba266c212248ba3854112aaaa88b0397ccccca4bb7fd456316ab5b8"
+    },
+    {
+      "path": "runtime/core/list.mjs",
+      "sha256": "fc1673f374511bce3d7309c995e418e828701cd466a35053951c0df439b2dd53"
+    },
+    {
+      "path": "runtime/core/map-internals.mjs",
+      "sha256": "873cd1f3649a1130e608779602cccafd49cef5800325973a7904446e8ed9bfd5"
+    },
+    {
+      "path": "runtime/core/map.mjs",
+      "sha256": "36c728b01e54b8210b83be74e4d3cba055cf86953ebc562ca2141e22fe27ce4b"
+    },
+    {
+      "path": "runtime/core/metadata-internals.mjs",
+      "sha256": "7cfdca0410a068aac607ff63a896b9f7df8eaba4a3255660b74a077da653e2c5"
+    },
+    {
+      "path": "runtime/core/metadata.mjs",
+      "sha256": "7c49051f47d19762fbcb668f2db1341c8614b1e7cafb977fac9f8613c0b4e671"
+    },
+    {
+      "path": "runtime/core/object-impl.mjs",
+      "sha256": "2ce2ddc89689426b2dbd10ab46a2f73d624e9607c65f3f74867f71bdf7cf53fc"
+    },
+    {
+      "path": "runtime/core/object.mjs",
+      "sha256": "e49ea793d44ce4c66bcc70eb78d353d426e2b2e3e13a2805037fbf04d9245667"
+    },
+    {
+      "path": "runtime/core/order.mjs",
+      "sha256": "7925a5df9cdb380efe4e4449dda881ff6fd968af89e71990bc09119e89b83d9d"
+    },
+    {
+      "path": "runtime/core/persistent-kind.mjs",
+      "sha256": "e487c75f1d6b98ae1609f872e8e6750afdf11665d428a90a5c0f0a4f54f8e4d2"
+    },
+    {
+      "path": "runtime/core/protocol-error.mjs",
+      "sha256": "fd168bc6d5cc29e8c37bf8aa6ac075ace5637dbff3121068c92f9839d3e57ac6"
+    },
+    {
+      "path": "runtime/core/protocol-impl.mjs",
+      "sha256": "2e101039ee677604677e71221e893fb9cb09920c4d2fd7149a7e0c2fa5ab1d2c"
+    },
+    {
+      "path": "runtime/core/protocol.mjs",
+      "sha256": "9ed1616acac56b1e5aadf5bafe3102839bf0b8cc977945aaf367076f8c43f024"
+    },
+    {
+      "path": "runtime/core/queue-internals.mjs",
+      "sha256": "a7175cd3dcafd73a7ea78aed939215fbc045a46a6645460f2e3c30b8b07a84f3"
+    },
+    {
+      "path": "runtime/core/queue.mjs",
+      "sha256": "4ae37cd97990027dea9c8cea4705c41bee98eac3c4ff38134eb7acbb99749328"
+    },
+    {
+      "path": "runtime/core/record.mjs",
+      "sha256": "b36b680a77303cd33c3374544d8976acad3c6340fbebfffdba76a13221e7f3d6"
+    },
+    {
+      "path": "runtime/core/regex.mjs",
+      "sha256": "f8316c7a040636fabe87a9ffc3ef7f7fe77232ba36712eee3b236b0fe5853e85"
+    },
+    {
+      "path": "runtime/core/sequence.mjs",
+      "sha256": "1f77854b9e8433b3db6f88b0f1518641c2d7a0c2905e927ecdc2f3d9246e7f96"
+    },
+    {
+      "path": "runtime/core/set-algebra.mjs",
+      "sha256": "480210e2a9272de29689c23f0c74e4b2f51efb5a6954a76f31a84f352baed203"
+    },
+    {
+      "path": "runtime/core/set-internals.mjs",
+      "sha256": "e1cec7afc3e2c2b0ebadcc7d2e4dd06dd29a5e96ceaa99c171e4fab8d172744c"
+    },
+    {
+      "path": "runtime/core/set.mjs",
+      "sha256": "d0e3117fb67eec9931f76999ce1bc52c4095c163cd540e4fb49691abcae1408f"
+    },
+    {
+      "path": "runtime/core/sorted-internals.mjs",
+      "sha256": "1a08eeb95fb0337339251e34f64988e8e4c3737014ae09ba70165cd02b84d8b6"
+    },
+    {
+      "path": "runtime/core/sorted.mjs",
+      "sha256": "97f278e98e55add7a2c4407a26e611418c370e58674175eba211ebdf0cbede3a"
+    },
+    {
+      "path": "runtime/core/text-impl.mjs",
+      "sha256": "f70f56315344443dd1d01a8a594df5bff957488b33f8ef874cc21f55b4ee33b3"
+    },
+    {
+      "path": "runtime/core/text.mjs",
+      "sha256": "66712a1fdf2691cca8a79d2c80121875a272953024e8d1f50536913f2de25290"
+    },
+    {
+      "path": "runtime/core/transducer.mjs",
+      "sha256": "6a1e8f9df06df84873185984dee202ef2b66ed2153794dbbb74887a0df04f0fb"
+    },
+    {
+      "path": "runtime/core/transient-internals.mjs",
+      "sha256": "0cd09ab8a21c9e27c3292457d3ee361be970b042ee338b64603cc850ff0cbcc1"
+    },
+    {
+      "path": "runtime/core/transient.mjs",
+      "sha256": "9803098f4ce9790f997b170080c7db56a8d3c4fa1551d4e7883a089521741a54"
+    },
+    {
+      "path": "runtime/core/truth.mjs",
+      "sha256": "f62d1fe23d986a5239c2b498ba219399686dcd8629734515389efd4544370693"
+    },
+    {
+      "path": "runtime/core/type.mjs",
+      "sha256": "12dde46e530b38ea7b3ddf906f9197d03532cc964dafb686a8dc7ddc5a640c82"
+    },
+    {
+      "path": "runtime/core/value-internals.mjs",
+      "sha256": "90b54c932dbd929f242d9d04846a105e82d14abbaebbc8719804a647378a8b17"
+    },
+    {
+      "path": "runtime/core/value.mjs",
+      "sha256": "6b360897ad32142a1f3300b7edf7c0f5a83d0f2a0b8faf38d87513e49a713928"
+    },
+    {
+      "path": "runtime/core/vector-internals.mjs",
+      "sha256": "7b4e012e835b21622f114c84cc1466f4d5be4b60a73b228de08bcc388d1fa8dd"
+    },
+    {
+      "path": "runtime/core/vector.mjs",
+      "sha256": "3416625abd6cee9cddf4544b6ff3b97281bcde5f2ba614903c532de591aff481"
+    },
+    {
+      "path": "runtime/errors.mjs",
+      "sha256": "0cc9cb65d37d89811f6b2bb246de3935e7dc45e8fd8733d7f6fc64e4c2b7dd63"
+    },
+    {
+      "path": "runtime/literals.mjs",
+      "sha256": "399ed863a23eee285cb764668634de8a4d4126e0d9da0aca85da247622fe745e"
+    },
+    {
+      "path": "runtime/math.mjs",
+      "sha256": "e4e8aabec787a8f511d5b4990e9a293dbd58c00065d28c8271fc6a35f4f410e4"
+    },
+    {
+      "path": "runtime/number-radix.mjs",
+      "sha256": "2445937e8c21cd572618efd7fe6ea76a690cb6293c09b6078f56a5fa41744849"
+    },
+    {
+      "path": "runtime/prelude.mjs",
+      "sha256": "58863998664aa27738c91aae7dbfcfccaf38ff5ba535f7f0a671f258b1416729"
+    },
+    {
+      "path": "runtime/primitives.mjs",
+      "sha256": "e21de2b336faacae7c7c8c17a0c1c2d218f5d54c58ad7665c7bc9bfcecf24ccd"
+    },
+    {
+      "path": "runtime/source-mapping.mjs",
+      "sha256": "b731a113527797ef402a217cb4697412e1e7ced4fa2826ebf57f4bbf0eb2153b"
+    },
+    {
+      "path": "runtime/testing/list.mjs",
+      "sha256": "f7a4ce6ebfe8c356896a396a4b01d62d5ca16d349db158cea1f6beb8df2da42e"
+    },
+    {
+      "path": "runtime/testing/map.mjs",
+      "sha256": "6ab7e9f6aeff556ef8dc9bd42fd8aae4f71b5275fddea287f3c4215811aeb89c"
+    },
+    {
+      "path": "runtime/testing/queue.mjs",
+      "sha256": "ce7a518a69a9c19ec1c2977c2ac3b571cd06f6ce85375590fa7f84f56bdd4f34"
+    },
+    {
+      "path": "runtime/testing/set.mjs",
+      "sha256": "b3d235c68af0ba6e2a394ba974d8591fa6e03da3338b2c5db38b1c9d8a883410"
+    },
+    {
+      "path": "runtime/testing/sorted.mjs",
+      "sha256": "6d98b94e950c6830536e3e0bc4089815127efad4bf8fed5c537de8d67b04941b"
+    },
+    {
+      "path": "runtime/testing/value.mjs",
+      "sha256": "7e761a0f6360047f11e47b48e11ca44255bf5bf68a817dc8913a5f324a2eea6a"
+    },
+    {
+      "path": "runtime/testing/vector.mjs",
+      "sha256": "1631a303fe0bffc8557b91b40c98ad333c313585a7901b3c9d8acb4d1924730d"
+    },
+    {
+      "path": "runtime/unicode-case-data.mjs",
+      "sha256": "2c9e4383e23a945f90b0efdbd86d79bae9717dadfac411d2dd22e7b219e7c784"
+    },
+    {
+      "path": "runtime/unicode-case.mjs",
+      "sha256": "b960a5ea8ba7aaf3dbd6d5299fd3f24d0e4029d456923f4aeb595bd460852e2b"
+    },
+    {
+      "path": "runtime/wire/http-rpc.mjs",
+      "sha256": "ad0863696e04ef0ae871410b2bf617382c418b5263211377decdc94afd4f8023"
+    },
+    {
+      "path": "runtime/wire/markdown.mjs",
+      "sha256": "befb66b315a5a427a7209b11753482c253f82de21ab2cd18419fab3b68cd72e9"
+    },
+    {
+      "path": "runtime/wire/schema.mjs",
+      "sha256": "dae4a74fc03e86540f21026979b99afef353e363bbabf8405c9f2112b573dc29"
+    },
+    {
+      "path": "runtime/worker-value-codec.mjs",
+      "sha256": "1540583a47d438d3284feebb13116df0e1d110a83682363e1291ef40ed2d0ba9"
+    },
+    {
+      "path": "runtime/worker-value-stream.mjs",
+      "sha256": "0c971024f2555e5f62692f610710330ecd506c4f7f4eeaf29d5b9436f732fca8"
+    },
+    {
+      "path": "runtime/worker.mjs",
+      "sha256": "4ca1820e4a7d40b2b7b2f09317878cc756ef3d8907991d9a1dafc5ab76584463"
+    },
+    {
+      "path": "tools/backends/build.mjs",
+      "sha256": "8dce887d1148d8074792785920b9b7b21782588b35463285d78ef49afa6d8c98"
+    },
+    {
+      "path": "tools/backends/compile.mjs",
+      "sha256": "26a7379348b7f2231a435bc31bcc18b4982f611a6543cb4dbed66eb9f30229ee"
+    },
+    {
+      "path": "tools/backends/compiler-bootstrap.mjs",
+      "sha256": "5c2755ca05cd204120d4d89311928b9d934a7461c363f7c5fb5ee1ff395efebf"
+    },
+    {
+      "path": "tools/backends/compiler-browser.mjs",
+      "sha256": "d25d9cfabe8b3476bee582a73f9f8e9f069a1f6cf8fe9c223174d52d2e53b7a0"
+    },
+    {
+      "path": "tools/backends/compiler-build.mjs",
+      "sha256": "2d94b9f559f7d84d18628a7bbdea526cd34d845e3167d2db64a1f445f6ec3dbc"
+    },
+    {
+      "path": "tools/backends/compiler-cli-ground.mjs",
+      "sha256": "c77502020ceecdf57c97927e8e15c01113b8b3f3368bfa22fec1bcb3aa1c22eb"
+    },
+    {
+      "path": "tools/backends/compiler-cli.mjs",
+      "sha256": "f00f521e29ec06c8e4dd763de12027ff2930e598fbe34abe0c409e6620e298a0"
+    },
+    {
+      "path": "tools/backends/compiler-data-transport.mjs",
+      "sha256": "9bf4a41244e4c0f13d5ee80cb9703caae316fe6238f28130e0ab3b407d36e040"
+    },
+    {
+      "path": "tools/backends/compiler-debug.mjs",
+      "sha256": "abf986f4c3d98fa76d0d50c6045179f03d16525d68caca6fdc80ffd20908a467"
+    },
+    {
+      "path": "tools/backends/compiler-host-iteration.mjs",
+      "sha256": "5474fe010e3010efd5b2dfcfa670afca7920b8b7678e89d60b5bbb3dce689238"
+    },
+    {
+      "path": "tools/backends/compiler-host-record.mjs",
+      "sha256": "2d3204c43f87c285c7ac42395d6fdea98a56e0f473e3c31de99f9f3016d4d7eb"
+    },
+    {
+      "path": "tools/backends/compiler-metadata.mjs",
+      "sha256": "3d9ef5e9d2a9d8d11702ee33dc8e1ac7a178b7c935b70ae8f103f3572e2d39c4"
+    },
+    {
+      "path": "tools/backends/compiler-package-browser.mjs",
+      "sha256": "f0de1b2818cc390cc0440cfb08ad06f97451f45c5634e95c2caeecc5cc8b1cd2"
+    },
+    {
+      "path": "tools/backends/compiler-package-ground.mjs",
+      "sha256": "8158694fe94f098b3f88107bd640de17b7c9a845ac92fa4358a05b35278e9a66"
+    },
+    {
+      "path": "tools/backends/compiler-package-loader.mjs",
+      "sha256": "d640214ac0bcba95e73b63179bf40cb4c1accd9436f8aeae43abdcb1022ede59"
+    },
+    {
+      "path": "tools/backends/compiler-package.mjs",
+      "sha256": "a45e64d676ccaa5b8c22aeff9b037ac7a1876445422621307e43f7f70cc9c509"
+    },
+    {
+      "path": "tools/backends/compiler-project.mjs",
+      "sha256": "e2c8caeb46ef8774342416238a5c10233a194247e7410322b2b9ed2c87864c8b"
+    },
+    {
+      "path": "tools/backends/compiler-session.mjs",
+      "sha256": "e3d45b0b33723d07069db924b00b188247106da7ed2518247bd2ec0ef3f41139"
+    },
+    {
+      "path": "tools/backends/compiler-sha256.mjs",
+      "sha256": "84e594037f09577bc4abbfeda28e3b04503e536b2c8ace6acc6cdcf12f2bc54f"
+    },
+    {
+      "path": "tools/backends/compiler-unicode-profile-host.mjs",
+      "sha256": "07039429641c3c573543fb4eff2b6a1ab74be6da66da1cd96777fa41c5d30881"
+    },
+    {
+      "path": "tools/backends/compiler-worker.mjs",
+      "sha256": "6a5681afd9a5b06e598090c45db2eeac05f31a8383f578dee599d1876ae879a3"
+    },
+    {
+      "path": "tools/backends/dist/bootstrap-js-stages.mjs",
+      "sha256": "9fcc905908c33718739f14442b864a06e59f2f7d4845fb4a2892d946fd77e185"
+    },
+    {
+      "path": "tools/backends/dist/managed-ir-inventory.mjs",
+      "sha256": "77d53ebe7a38469827f1669893d4370e926d89ae130ba6ee4d4c6551cbe8b09e"
+    },
+    {
+      "path": "tools/backends/dist/release-cli.mjs",
+      "sha256": "c616b9baca1b3baaf50c4135e85ac842e7b2db5ea94465b798268e2c00f6f9a9"
+    },
+    {
+      "path": "tools/backends/dist/run-artifact.mjs",
+      "sha256": "2659d17ecefd29e5089d2128e1a494cc8bd24ca477dbe0e76e9741cb4f17a651"
+    },
+    {
+      "path": "tools/backends/managed-foreign-binding.mjs",
+      "sha256": "2f0cb222fe417518b4c3d34b91bb31201c3494c9786ce7219641b1da20e05e2b"
+    },
+    {
+      "path": "tools/backends/managed-host-ground.mjs",
+      "sha256": "9feabf3b29fb9b4b4cf461e6a43a64a32e5de4123e60a738513531c905d4abfe"
+    },
+    {
+      "path": "tools/backends/managed-host-lifecycle.mjs",
+      "sha256": "6888686a169b1a75413f0f5d4268465f3870cf226ef3c0967f499bbdc97b3c93"
+    },
+    {
+      "path": "tools/backends/managed-host-object-provider.mjs",
+      "sha256": "3e329de81143f436dd7713969c20962ee16097e6d8c1065e40d54dce79ae6171"
+    },
+    {
+      "path": "tools/backends/managed-host-object-realm.mjs",
+      "sha256": "fcc2e18fd00e8368f3f68436efbfcd45ae16691d80656cab7165a5e1d5513485"
+    },
+    {
+      "path": "tools/backends/managed-host-proxy.mjs",
+      "sha256": "b15aaabb12a956313ab950bb201fe92ac2ed4340f15f01c2203db5c2a124de96"
+    },
+    {
+      "path": "tools/backends/managed-host-runtime.mjs",
+      "sha256": "d6e325cd710c5852ef4827df05153d6b982afffa288451d7e86f4bdda2efd251"
+    },
+    {
+      "path": "tools/backends/managed-host.mjs",
+      "sha256": "1f61831d2b5b93719d4a71913d61ca181bbd1445ec730fc3e5540508e23f5b20"
+    },
+    {
+      "path": "tools/backends/managed-layout.mjs",
+      "sha256": "f71a13bcad078b09a9f84a2c1fa3fcd94fb264a4a6a46932d4e4c59966962c1b"
+    },
+    {
+      "path": "tools/backends/managed-module-graph-ground.mjs",
+      "sha256": "62da99c625a42b9c24fb4cac9aace7c56305092bbd64607b8ffd94f745701adb"
+    },
+    {
+      "path": "tools/backends/managed-module-graph.mjs",
+      "sha256": "b88e9b9b63a90b5765b6e34cf8d1ca3e69c86fb9fb78b5af29201815306c6bb3"
+    },
+    {
+      "path": "tools/backends/managed-runtime-host-ground.mjs",
+      "sha256": "298657e6432147da68281c88f60153f18923c3348d7c6a43faf18cb5e0260ef7"
+    },
+    {
+      "path": "tools/backends/managed-runtime.mjs",
+      "sha256": "504c476c1b106f0c5fa9dc95d7bbc73cb2d171483bd33a909db1d2c3297a2b0d"
+    },
+    {
+      "path": "tools/backends/managed-source-view-ground.mjs",
+      "sha256": "97443b6a349ba8092c450411fc7a621583333c0120d45dac9ad275f6cbe8b0c9"
+    },
+    {
+      "path": "tools/backends/managed-source-view.mjs",
+      "sha256": "940228fc449d6b4b1a8089a1d83f415fd03848634540b4a33c4f08d2a1a2e510"
+    },
+    {
+      "path": "tools/backends/memory-runtime.mjs",
+      "sha256": "515e1bb0a4c31729f8413a31dac5f73d0d0141be4ceee2860369feddeaca25b8"
+    },
+    {
+      "path": "tools/backends/native-managed-runtime.mjs",
+      "sha256": "c8140f6fb4d7cc115cc40c6bc618b50a59202e93f6b68b5a90a3834e1c5c8d30"
+    },
+    {
+      "path": "tools/backends/native-memory.mjs",
+      "sha256": "cf374a4110377a4c7652e0355ede1105c419caf44c0fd1f66689fc80c915a591"
+    },
+    {
+      "path": "tools/backends/native-node-memory.mjs",
+      "sha256": "ebba56adc88e5936c3ec8dd80d8976d6377b7d619805e2202579a45302d3fd99"
+    },
+    {
+      "path": "tools/backends/native-node-runner.mjs",
+      "sha256": "6f63583c4c9dcc4c92a84e9ef638d2163e707ba0d5231f0b041f961ff68d984f"
+    },
+    {
+      "path": "tools/backends/native-node-watchdog.mjs",
+      "sha256": "1252ad7b55e032f28da5f33ffff815260bee4775511dad5cd96ae0a6289eaf1f"
+    },
+    {
+      "path": "tools/backends/native-node-worker.mjs",
+      "sha256": "bffd7667e60152eae3af432fd51a20b634b72a86983d7fc523b6285e1c858d70"
+    },
+    {
+      "path": "tools/backends/stage3-targets.mjs",
+      "sha256": "6d6ea72aa9848a768e1bcf9337e12c1856f2316f2f77994e072e82457c452691"
+    },
+    {
+      "path": "tools/runtime/unicode-case-profiles.mjs",
+      "sha256": "551cad345281d8d25f32784068eb35cded6ecc6b6aea71ff73bb087a7ca2dab0"
+    }
+  ],
+  "identityNote": "The build downloads the immutable npm registry archive and verifies its integrity and every compiler file. sourceRevision is advisory source provenance, not an assertion that generated bytes were rebuilt from that revision. No local snapshot is required.",
+  "host": {
+    "name": "bun",
+    "version": "1.4.0"
+  },
+  "snapshot": {
+    "method": "npm registry archive",
+    "package": "eliscript@0.1.3",
+    "filename": "eliscript-0.1.3.tgz",
+    "integrity": "sha512-MA0wNG6DDHdoJuaOSbY/p2QcH6kMf4z8q0AzxX6nmLmXg5SPYp2Mlq8wz7Htu+U48aXs0wpOWzgCbjSrydIt1A==",
+    "entryCount": 711,
+    "unpackedBytes": 32421909
+  },
+  "mdpSdk": {
+    "package": "mdp",
+    "version": "0.0.1",
+    "files": [
+      {
+        "path": "index.js",
+        "sha256": "53b2c1d623d7d5d1ae6095ac523f4c030c8bc0efe0fb1f7075c5b855ce5aa679"
+      },
+      {
+        "path": "src/mdp.cjs",
+        "sha256": "9b7bf0df03247d367ed37c9541035b3708f34a2b1ff9c52da0513e49d273b811"
+      },
+      {
+        "path": "package.json",
+        "sha256": "3dd523836be9ec49b6a7342c292c80e7107e53b339919406b18544a5118c4e0a"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "d442035b0272571c51b4efc03114c64abff794b0062d394a308dd3807a52605b"
+      }
+    ],
+    "entry": "index.js",
+    "license": "0PL",
+    "sourceRevision": "967d226da72317dfff1cc35a09281957220c644f"
+  }
+}

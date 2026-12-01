@@ -1,0 +1,57 @@
+# Participant
+
+- id: engineer
+- group_id: example-workgroup
+- example: true
+- state: prepared
+- profile_id: antigravity-carbon-high
+- profile_source: skills/workgroup/resources/member-pool.mdp
+- profile_fingerprint: null
+- role_binding_ref: null
+- authorization_ref: <当前任务内启用本成员的授权>
+- project_ref: <本次已核实的项目与目录>
+
+# Runtime
+
+- tool: antigravity
+- surface: desktop
+- host_program: 未定位
+- host_pid: null
+- host_started_at: null
+- receiver_pid: null
+- receiver_started_at: null
+- receiver_ref: null
+- registry_ref: null
+- endpoint_ref: null
+- process_state: unknown
+- owned_process: false
+- checked_at: null
+
+# Identity
+
+- program: 未定位
+- model: 未核验
+- reasoning: 未核验
+- context: 默认推荐，精确长度未核验
+- session: 未创建
+- session_id: 未创建
+- session_log: 未定位
+
+# Parameters
+
+| name | requested | confirmed | observed | evidence_state | evidence_ref | checked_at |
+| --- | --- | --- | --- | --- | --- | --- |
+| provider | native | null | null | unknown | null | null |
+| model | example-model | null | null | unknown | null | null |
+| reasoning | high | null | null | unknown | null | null |
+| context | recommended-default | null | null | unknown | null | null |
+
+# Continuity
+
+- current_work_ref: null
+- ownership_ref: null
+- last_message_ref: null
+- adoption_evidence_ref: null
+- next_action: 仅模板；核对真实进程、原生会话和参数后才可记 bound
+
+创建或改名前从 Group.name 取得共同任务名称；可以直接同名，或使用“任务名称：角色名称”。Identity.session 在创建前保持未创建，创建后填实际读回标题，不把计划名称写成已生效。

@@ -1,0 +1,33 @@
+(module coop.agents.control-errors
+  (defconst hostGlobal (js* "globalThis"))
+  (defun control-error (code message &optional delivery)
+    (Object/assign (new hostGlobal.Error message) (js-object :name "ControlError" :code code :delivery (if (nil? delivery) "not-sent" delivery))))
+  (defun require-control (condition code message &optional delivery)
+    (unless condition (throw (control-error code message delivery))))
+  ;; These codes are raised before the guarded child can be spawned.
+  (defconst admission-codes (js-array "missing_conversation_id" "host_pressure_admission" "session_reclaim_in_progress"
+    "serial_probe_required" "host_warning_serial_only" "session_parallel_limit" "session_sample_stale"
+    "projected_session_limit" "projected_host_headroom" "own_session_lock_busy" "orphaned_owned_tasks"))
+  (defasync stage (phase operation may-write callback)
+    (try (await (funcall callback))
+      (catch error
+        (when (get error :controlDiagnostic nil) (throw error))
+        (let* ((guard-code (if (and (= phase "agents-resource-guard") (js-call admission-codes :includes (get error :code))) (get error :code) nil))
+               (write-possible (and may-write (nil? guard-code)))
+               (known (= (get error :name) "ControlError"))
+               (wrapped (if known error (control-error "local-error" "Local operation failed; inspect phase and errorKind" (if write-possible "unknown" "not-sent"))))
+               (kind (get error :name)) (native (get error :code)))
+          (put wrapped :controlDiagnostic (js-object :phase phase :operation operation
+            :errorKind (if (js-call (js-array "ControlError" "TypeError" "ReferenceError" "SyntaxError" "RangeError" "Error") :includes kind) kind "OtherError")
+            :guardCode guard-code
+            :nativeCode (if (js-call (js-array "ENOENT" "EACCES" "EPERM" "EMFILE" "ENFILE" "ECONNRESET" "ETIMEDOUT" "EPIPE" "ECONNREFUSED") :includes native) native nil)
+            :nextAction (if guard-code "Resolve the reported resource admission condition; continue ordinary work; no child or prompt was started"
+              (if write-possible "Inspect the original session before any resend" "Inspect this phase on the same target; no prompt was submitted by this operation"))))
+          (throw wrapped)))))
+  (defun report (error)
+    (if (= (get error :name) "ControlError")
+      (let ((value (js-object :ok (not t) :code (get error :code) :error (get error :message) :delivery (get error :delivery) :automaticRetry (not t))))
+        (when (get error :controlDiagnostic nil) (put value :diagnostic (get error :controlDiagnostic))) value)
+      (js-object :ok (not t) :code "local-error" :error "Local dependency, input or schema error; inspect the exact original target before retrying"
+        :delivery "unknown" :automaticRetry (not t))))
+  (export control-error require-control report stage))

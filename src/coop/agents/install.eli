@@ -1,0 +1,35 @@
+(module coop.agents.install
+  (import "../host/bun.eli" attributes assert-plain-chain)
+  (import "./common.eli" :as Common)
+  (defconst roots (js-array ".agents/skills" ".codex/skills" ".claude/skills" ".cursor/skills" ".config/opencode/skills"
+    ".pi/agent/skills" ".kimi/skills" ".kimi-code/skills" ".gemini/skills" ".qwen/skills" ".gemini/config/skills"
+    ".gemini/antigravity-cli/skills" ".dsh/skills" ".commandcode/skills"))
+  (defconst skills (js-array "agent-control" "agent-broadcast" "pair-programming" "workgroup" "quota-aware-collaboration" "coop-maintenance"))
+  (defun install (host root home apply)
+    (let* ((path (get host :path)) (fs (get host :fs)) (env (get (get host :process) :env))
+           (base (or (get env :COOP_HOME) (js-call path :join home ".coop")))
+           (entries (js-array)))
+      (when apply
+        (Common/require_control (= root (js-call path :resolve base "install")) "source-alias" "Register Skills from the stable installation"))
+      (js-call skills :forEach (lambda (name)
+        (Common/require_control (attributes host (js-call path :join root "skills" name "SKILL.md")) "skill-missing" (str "Missing Skill: " name))))
+      (js-call roots :forEach (lambda (relative)
+        (let ((directory (js-call path :join home relative)))
+          (when (or (= relative ".agents/skills") (attributes host (js-call path :dirname directory)))
+            (assert-plain-chain host directory)
+            (js-call skills :forEach (lambda (name)
+              (let* ((link (js-call path :join directory name)) (skill (js-call path :join root "skills" name))
+                     (info (attributes host link))
+                     (mine (and info (js-call info :isSymbolicLink)
+                                 (= (js-call path :resolve directory (js-call fs :readlinkSync link)) skill))))
+                (js-call entries :push (js-object :link link :target skill :status
+                  (cond (mine "registered") (info "conflict") (t "missing")))))))))))
+      (when apply
+        (js-call entries :forEach (lambda (entry)
+          (when (= (get entry :status) "missing")
+            (let ((link (get entry :link)))
+              (js-call fs :mkdirSync (js-call path :dirname link) (js-object :recursive t))
+              (js-call fs :symlinkSync (get entry :target) link "dir")
+              (put entry :status "registered"))))))
+      (js-object :applied (not (not apply)) :entries entries)))
+  (export roots install))

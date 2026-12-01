@@ -1,0 +1,22 @@
+(module coop.host.darwin.signal-state
+  (defconst hostGlobal (js* "globalThis"))
+  (import "node:buffer" Buffer)
+  (import "bun:ffi" dlopen ptr)
+  (import "../../agents/common.eli" require-control)
+  ;; Public Darwin LP64 kinfo_proc ABI: sizeof 648, pid 40, real UID 392,
+  ;; p_sigcatch 236; SIGUSR1=30. Exact-size, PID and UID checks fail closed.
+  (defun inspect (host pid)
+    (require-control (and (= (get (get host :process) :platform) "darwin")
+      (js-call (js-array "arm64" "x64") :includes (get (get host :process) :arch))) "platform" "Signal-state ABI is Darwin LP64 only")
+    (require-control (and (Number/isInteger pid) (> pid 0) (<= pid 2147483647)) "arguments" "Invalid signal target PID")
+    (let* ((library (dlopen "libSystem.B.dylib" (js-object :sysctl (js-object :args (js-array "ptr" "u32" "ptr" "ptr" "ptr" "u64") :returns "i32"))))
+           (mib (new (get hostGlobal :Int32Array) (js-array 1 14 1 pid))) (bytes (js-call Buffer :alloc 648)) (size (js-call Buffer :alloc 8)))
+      (try
+        (js-call size :writeBigUInt64LE (js-call hostGlobal :BigInt 648) 0)
+        (let ((result (js-call (get library :symbols) :sysctl (ptr mib) 4 (ptr bytes) (ptr size) nil 0)))
+          (require-control (and (= result 0) (= (js-call hostGlobal :Number (js-call size :readBigUInt64LE 0)) 648)
+            (= (js-call bytes :readInt32LE 40) pid)) "signal-state" "Kernel signal state unavailable or ABI changed")
+          (require-control (= (js-call bytes :readUInt32LE 392) (js-call (get host :process) :getuid)) "unsafe-process" "Signal target is not current-user owned")
+          (if (= (bit-and (js-call bytes :readUInt32LE 236) 536870912) 0) "uncaught" "caught"))
+        (finally (js-call library :close)))))
+  (export inspect))

@@ -1,0 +1,6 @@
+(module coop.agents.bridges.remote-eval
+  ;; A fixed transport wrapper invokes compiled Eliscript inside the target JS
+  ;; host. Request values are serialized data; no caller supplies executable code.
+  (defun expression (bundle request)
+    (str "(async()=>{" bundle "\n;const entry=globalThis.__coopRemote;delete globalThis.__coopRemote;return await entry(" (JSON/stringify request) ");})()"))
+  (export expression))

@@ -1,0 +1,6 @@
+(module coop.host.contracts
+  (import "../errors.eli" fail)
+  (defun require-capability (host name)
+    (unless (= (get (get host :capabilities) name) "available")
+      (fail "unsupported_capability" (str "Host capability unavailable: " name))))
+  (export require-capability))

@@ -1,0 +1,17 @@
+- mds: "0.1"
+- mdp: "1.0"
+- title: Skill 正文最小结构
+
+# Sections
+
+| name | kind | required | additional |
+| --- | --- | --- | --- |
+| Skill | object | true | true |
+
+# Skill
+
+| name | type | required | min_len | note |
+| --- | --- | --- | --- | --- |
+| purpose | string | true | 1 | 实际产出或行为 |
+| trigger | string | true | 1 | 何时使用 |
+| boundary | string | true | 1 | 必要的适用与授权边界 |

@@ -1,0 +1,3 @@
+interface:
+  display_name: "coop 维护"
+  short_description: "恢复本机协作，验证适配修复并从源码重装"

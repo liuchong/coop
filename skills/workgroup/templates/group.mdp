@@ -1,0 +1,43 @@
+# Group
+
+- id: example-workgroup
+- name: "<沿用第一个对话的名字，或人类指定的任务名称>"
+- example: true
+- state: prepared
+- objective: <当前任务的可观察最终成果>
+- authorization_ref: <用户当前授权及有效补充>
+- task_ref: <项目唯一施工与需求入口>
+- auto_start: false
+
+# Governance
+
+- coordinator: coordinator
+- engineering_lead: engineer
+- acceptance_owner: coordinator
+- user_reporter: coordinator
+- goal_owner: null
+- goal_ref: null
+
+# Members
+
+| participant_id | profile_id | binding_ref | role_binding_ref | state |
+| --- | --- | --- | --- | --- |
+| coordinator | codex-sol-high | null | null | prepared |
+| engineer | antigravity-carbon-high | null | null | prepared |
+| helper | opencode-go-flash-high | null | null | prepared |
+
+# Progress
+
+- entry_ref: <现有项目进度入口>
+- phase: implementation
+- visibility: L1
+- interval_minutes: null
+- next_action: 仅模板；明确组建授权后填真实绑定及职责
+
+# WorkItems
+
+| id | objective | owner | acceptance_owner | stage | input_ref | ownership_ref | output | acceptance | state | next_owner |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| example-delivery | <一个完整有价值的交付> | engineer | coordinator | implementation | <原意与基线> | <文件或符号归属> | <具体产物> | <本阶段完成条件> | unassigned | coordinator |
+
+这是未启动示例；角色、人数和职责可调整。实际创建后每个 binding_ref/role_binding_ref 指向本任务私有记录，不把本模板或占位符当真实运行状态。

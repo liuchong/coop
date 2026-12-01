@@ -1,0 +1,80 @@
+- mds: "0.1"
+- mdp: "1.0"
+- title: 工作组参与者与活会话绑定
+
+# Sections
+
+| name | kind | required | min_rows | additional |
+| --- | --- | --- | --- | --- |
+| Participant | object | true |  | false |
+| Runtime | object | true |  | false |
+| Identity | object | true |  | false |
+| Parameters | list | true | 4 | false |
+| Continuity | object | true |  | false |
+
+# Participant
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| id | string | true |  | 1 |  |
+| group_id | string | true |  | 1 |  |
+| example | bool | true |  |  |  |
+| state | string | true | prepared,bound,active,waiting,offline,blocked,retired | 1 |  |
+| profile_id | string | true |  | 1 |  |
+| profile_source | string | true |  | 1 |  |
+| profile_fingerprint | any | true |  |  |  |
+| role_binding_ref | any | true |  |  |  |
+| authorization_ref | string | true |  | 1 |  |
+| project_ref | string | true |  | 1 |  |
+
+# Runtime
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| tool | string | true |  | 1 |  |
+| surface | string | true | desktop,cli,headless | 1 |  |
+| host_program | string | true |  | 1 |  |
+| host_pid | any | true |  |  |  |
+| host_started_at | any | true |  |  |  |
+| receiver_pid | any | true |  |  |  |
+| receiver_started_at | any | true |  |  |  |
+| receiver_ref | any | true |  |  |  |
+| registry_ref | any | true |  |  |  |
+| endpoint_ref | any | true |  |  |  |
+| process_state | string | true | unknown,live,dead | 1 |  |
+| owned_process | bool | true |  |  |  |
+| checked_at | any | true |  |  |  |
+
+# Identity
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| program | string | true |  | 1 |  |
+| model | string | true |  | 1 |  |
+| reasoning | string | true |  | 1 |  |
+| context | string | true |  | 1 |  |
+| session | string | true |  | 1 |  |
+| session_id | string | true |  | 1 |  |
+| session_log | string | true |  | 1 |  |
+
+# Parameters
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| name | string | true | provider,model,reasoning,context | 1 |  |
+| requested | any | true |  |  |  |
+| confirmed | any | true |  |  |  |
+| observed | any | true |  |  |  |
+| evidence_state | string | true | unknown,confirmed,observed,mismatch | 1 |  |
+| evidence_ref | any | true |  |  |  |
+| checked_at | any | true |  |  |  |
+
+# Continuity
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| current_work_ref | any | true |  |  |  |
+| ownership_ref | any | true |  |  |  |
+| last_message_ref | any | true |  |  |  |
+| adoption_evidence_ref | any | true |  |  |  |
+| next_action | string | true |  | 1 |  |

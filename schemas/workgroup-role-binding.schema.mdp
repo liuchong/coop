@@ -1,0 +1,48 @@
+- mds: "0.1"
+- mdp: "1.0"
+- title: 工作组角色绑定与提示词装配
+
+# Sections
+
+| name | kind | required | min_rows | additional |
+| --- | --- | --- | --- | --- |
+| RoleBinding | object | true |  | false |
+| Roles | list | true | 1 | false |
+| Instructions | list | true | 1 | false |
+| Methods | list | true | 1 | false |
+
+# RoleBinding
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| id | string | true |  | 1 |  |
+| group_id | string | true |  | 1 |  |
+| participant_id | string | true |  | 1 |  |
+| example | bool | true |  |  |  |
+| state | string | true | prepared,applied,retired | 1 |  |
+| authorization_ref | string | true |  | 1 |  |
+| task_ref | string | true |  | 1 |  |
+| extra_prompt_ref | any | true |  |  |  |
+
+# Roles
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| role_id | string | true |  | 1 |  |
+| source_ref | string | true |  | 1 |  |
+| purpose_in_this_task | string | true |  | 1 |  |
+
+# Instructions
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| id | string | true |  | 1 |  |
+| instruction | string | true |  | 1 |  |
+| output | string | true |  | 1 |  |
+
+# Methods
+
+| name | type | required | enum | min_len | note |
+| --- | --- | --- | --- | --- | --- |
+| skill | string | true |  | 1 |  |
+| path | string | true |  | 1 |  |
