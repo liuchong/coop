@@ -152,9 +152,9 @@ coop agents send \
 
 - reference: 使用 [Codex Desktop 原生接入](references/codex-desktop.md)。默认 provider=codex、scope=desktop；优先宿主已有 codex_app 原生工具，其次已有 App Tools 管道。跨宿主先使用由 Codex 宿主显式启动的鉴权本地接口，CLI 自动发现；它只转发有限原生操作，不运行 AI、不预建会话。保留 App 签名/来源检查。Codex 启动的独立 Python 仍是其后代，不能替代真正 Cursor 的执行证据。不启用调试、不操作 UI。
 - create: 必须给已保存项目根 --directory、--title 和首条 --message/--message-file；真实项目歧义才用 --project-id。一次原生 create_thread 完成桌面创建/归属/首条执行，再设准确名称并等待列表读回；不能额外再 send 首条。任意子目录 cwd 在写入前拒绝，不用 metadata-only CLI 线程冒充桌面创建。
-- context: 当前 Codex 宿主用自己的原生 ID 作为路由上下文；其他调用者可用本机私有 context、ref 或显式 --caller-thread 的已存在 ID；这不能代替原生进程来源检查。context 只为 App 路由，不是授权，不向它隐式发消息；不猜用另一工作线程。
+- context: 创建 Codex 桌面对话时，动态选用当前在桌面内存中已加载（非 `notLoaded`）且匹配用户配置权限档案（如 `:danger-full-access` / `never`）的现有对话作为 `create_thread` 的 `caller_thread`，禁止盲目复用已卸载的旧 `context.json`；跨工具本地桥接转发 `tools/call` 时必须原样透传调用方传入的 `threadId`，禁止用过期启动上下文覆盖。当前 Codex 宿主使用自己的原生 ID；其他只读管理操作可用本机私有 context、ref 或显式 `--caller-thread`。context 只为 App 路由，不是授权，不向它隐式发消息。
 - native_owner: 默认已有任务使用原生跟随订阅读快照、按 owner 定向投递，不走 App Tools、转发或新模型进程；缺 owner、未知状态和超时明确失败，不换接口重发。idle 用 start；active 时对本轮有用的实质交接可明确 --mode steer，不限紧急情况，不必等整轮结束。快照只含 App 已加载历史，更多历史或加载未持有任务需显式 App Tools，不能冒充全历史。
-- recover: create 部分成功保留原 ID/ref/partial 和 followupError；原生 create 已提交首条，不重发、不创建副本。register 只能移动 App 可安全识别来源项目的任务，旧 metadata-only 线程可能拒绝，不强写本地数据库。send 超时未知先 read/wait，不重放。可见且 notLoaded 的任务仍可由 App 继续，无需用户手工打开。
+- recover: create 部分成功保留原 ID/ref/partial 和 followupError；原生 create 已提交首条，不重发、不创建副本。创建返回 `id` 后须核验首轮 `turn_context`（`permissionProfile`、`approvalPolicy`、`permissionDowngraded`）；若检测到因 `notLoaded` 上下文触发了静默降级（如 `danger-full-access` 配置被降成 `:workspace` + `on-request`），立即停止向该受限会话继续派发会触发审批弹窗的指令并排查路由上下文与本地转发链路。register 只能移动 App 可安全识别来源项目的任务，旧 metadata-only 线程可能拒绝，不强写本地数据库。send 超时未知先 read/wait，不重放。可见且 notLoaded 的任务仍可由 App 继续，无需用户手工打开。
 
 ```bash
 coop agents projects --provider codex

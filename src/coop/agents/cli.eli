@@ -200,8 +200,9 @@
                            (put value :threads (js-call (get value :threads) :map (lambda (row) (Object/assign row (js-object :ref (Codex/reference instance (get row :id) context))))))
                            (Object/assign value (js-object :instance instance))))
                        ((= action "create")
-                         (let ((value (await (Codex/create client (get args :directory) (get args :title) text (get args :project_id) (get args :model) (get args :thinking)))))
-                           (when (get value :id) (put value :ref (Codex/reference instance (get value :id) (Codex/caller host root effective-caller (get value :id)))))
+                         (let* ((value (await (Codex/create client (get args :directory) (get args :title) text (get args :project_id) (get args :model) (get args :thinking) effective-caller)))
+                                (ref-caller (or (get value :callerThreadUsed) (get value :id))))
+                           (when (get value :id) (put value :ref (Codex/reference instance (get value :id) (Codex/caller host root effective-caller ref-caller))))
                            (Object/assign value (js-object :instance instance))))
                        (t
                          (needed args "thread")

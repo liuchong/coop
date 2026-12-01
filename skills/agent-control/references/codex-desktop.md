@@ -28,7 +28,7 @@
 - authorization: App 同时检查签名与进程来源。由 Codex 启动的独立 Python 子进程仍属于 Codex 来源，不能作为真正跨宿主证明；真实 Cursor 首轮已得到 untrusted-process-ancestry。跨宿主须连接上面的显式本地接口，不能伪造父进程、改签名或关闭鉴权。外部 Cursor 的实际 create/read/send 记录才是该方向的验收。
 - invocation: 本节仅指 App Tools 管理路径。当前 Codex 宿主已有原生工具时优先直接使用。其他工具显式选 App Tools 的统一 CLI，自动选择唯一的活 endpoint；选定后断连/超时不再换通道重发。缺少 endpoint 时只能尝试原生允许的宿主路径，不能启动新的 CLI 工作代理或用控制台代建替代用户指定发送方。
 - requests: 请求限同用户私有 socket/registry、随机 token、PID 启动身份和 App generation；最多两个并发，有界帧和超时。消息不进入 argv。辅助执行负载为 0600 文件、0700 目录，结束清理；写入后结果未知不重放。
-- context: App Tools 还要求已有原生 Codex ID 作为路由上下文。当前宿主使用自身 ID；其他调用者沿 ref、本机私有 context 或 --caller-thread 使用已经确认的 ID。冷启动缺少上下文时返回 desktop-context-required，不猜一个工作对话。context 不是授权，也不是消息默认收件人。
+- context: App Tools 还要求已有原生 Codex ID 作为路由上下文。对于 `create_thread`，Codex Desktop 会依据传入 `threadId`（`sourceThreadId`）的**实时内存加载状态与内置 `:` 权限档案**决定新会话权限：若传入当前已加载（非 `notLoaded`）且匹配用户配置（例如 `~/.codex/config.toml` `sandbox_mode = "danger-full-access"` 对应 `:danger-full-access` + `approval_policy: "never"`）的会话，新会话会跨项目继承完全访问且不弹出审批；若传入未加载（`notLoaded`）的旧会话，桌面端会将新会话静默降级为 `:workspace` + `on-request` 导致反复弹窗。因此 `create` 必须动态选择当前已加载的匹配会话作为路由上下文并更新私有 context，任何本地转发接口在执行 `tools/call` 时也必须保留调用方传入的有效 `threadId`，禁止用陈旧启动上下文覆盖。context 不是授权，也不是消息默认收件人。
 - private_state: context 为同用户 0600，位于 COOP_CONTROL_STATE 相邻的 codex-desktop 目录；ref 不含 token，绑定 App 进程代次和目标 ID。入口来源检查与路由上下文是两个独立条件。
 - framing: uint32 little-endian JSON-RPC、8 MiB 上限、有界超时、无自动重试；仅允许本地任务所需的有限工具，不暴露任意 App RPC。
 
@@ -50,7 +50,7 @@ coop agents create --provider codex \
 
 - inputs: 目录必须已存在，并等于 projects 返回的某个本机已保存项目根目录。示例需要替换为实际项目根。title 和首条授权 prompt 必填；--model/--thinking 仅在创建按授权选择，不启用 Fast。
 - selection: 根据目录选择最深包含项目，真实同深度歧义才给 --project-id。原生 create_thread 只接受 projectId，不能指定任意子目录 cwd；请求的目录不是已保存根时在写入前拒绝，明确返回 desktop-project-root-required。可以选择已保存根并在交接正文明确工作子目录；不能静默改 cwd，不能为方便修改用户项目配置。
-- create: 一次原生 create_thread 同时创建桌面任务、关联项目并提交首条 prompt。然后在同一 ID 上 set_thread_title 保证准确名称；只读轮询列表核标题/projectId/cwd，等待异步侧边栏登记。不使用 metadata-only thread/start 冒充桌面创建，也不再额外 send 首条消息。
+- create: 一次原生 create_thread 同时创建桌面任务、关联项目并提交首条 prompt。然后在同一 ID 上 set_thread_title 保证准确名称；只读轮询列表核标题/projectId/cwd，等待异步侧边栏登记。不使用 metadata-only thread/start 冒充桌面创建，也不再额外 send 首条消息。创建后立即读回新会话首轮 `turn_context`（`permissionProfile` / `approvalPolicy` / `permissionDowngraded`），确认未因陈旧 `caller_thread` 或桥接覆盖发生静默降级；如 `permissionDowngraded=true`，不得继续向该降级会话投递需反复审批的后续任务（仅防静默降级，不越过用户自身配置）。
 - visibility: desktopVisible=true 只在原生 App 列表读回该 ID 后设置；单纯 read_thread 可读不构成侧边栏可见。notLoaded 是可见任务的一种状态，不代表丢失。没有进行 renderer 像素验证。
 - partial: 创建返回 ID 后的命名/读回失败返回 partial、原 ID/ref 和 submitted-by-native-create；首条消息可能正在执行，禁止再次发送或再次创建。没有返回 ID 的未知结果先按准确标题、项目和时间检查 App 列表；不能自动重试。
 - title_cli: 显式 managed Codex create --title 也调用 thread/name/set，失败保留原 ID。managed 的 desktopRegistered=null/unverified，不能硬编码 false 后推导“桌面永远看不到”。
