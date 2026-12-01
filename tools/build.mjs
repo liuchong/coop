@@ -63,7 +63,7 @@ async function release(out) {
   write(join(runtime, "opencode-plugin/package.json"), JSON.stringify({
     name: "coop-control", exports: { "./gui-experimental": "./gui.cjs" },
   }) + "\n");
-  const resources = command("git", ["ls-files", "-z", "--", "AGENTS.md", "README.md", "CONTRIBUTING.md", "resources", "schemas", "skills"],
+  const resources = command("git", ["ls-files", "-z", "--", "AGENTS.md", "README.md", "CONTRIBUTING.md", "docs", "resources", "schemas", "skills"],
     { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).split("\0").filter(Boolean);
   for (const name of resources) {
     const input = join(source, name);
