@@ -28,7 +28,7 @@
 
 ## 桌面使用
 
-默认 `list` 合并已加载轨迹和原生会话目录，按原生 ID 去重；独立存在于目录的会话以 `stored-history` 标注。`probe` 可按精确 ID 读取历史会话的标题及原生状态。历史目录中的 ID 和空闲状态只证明会话存在，`receiver:false` 时先用已获准的原生入口打开同一会话并读回活轨迹，再发送；不建替身，不把这类会话报成无法定位。`desktop-open` 仍表示已核实窗口登记。
+默认 `list` 合并已加载轨迹和原生会话目录，按原生 ID 去重；独立存在于目录的会话以 `stored-history` 标注。`probe` 保持只读，按精确 ID 读取历史会话的标题及原生状态（`receiver:false`）。对已存在于原生会话目录中的 `stored-history` 会话，`read` 与 `send` 会在发送前先核对 `GetConversation`，再调用原生 `LoadTrajectory`（`{ cascadeId }`）按需将历史轨迹加载进当前后端内存并重新经 `GetAllCascadeTrajectories` 读回确认；若加载后仍无活轨迹，则在写入前拒绝并返回 `trajectory-not-loaded`（`delivery=not-sent`）。若需要将其同时登记打开到当前桌面窗口，仍可使用已获准的 `register --scope desktop-open --allow-inspector`；不建替身，不把这类会话报成无法定位。`desktop-open` 仍表示已核实窗口登记。
 
 ```bash
 coop agents discover
@@ -71,7 +71,7 @@ coop agents read --ref '<desktop-open ref>' --marker '<unique marker>' --allow-i
 
 发现精确匹配打包 language_server executable 和 Electron parent，同用户、`--app_data_dir antigravity`、同 PID lsof listener、main.log 实际 Local URL。discover 不读取 CSRF，实际连接按上述范围取用；ref/输出不含 token、原始 argv 或环境。不扫任意端口、不读 OAuth keyring。更新 Host Bridge 只用于更新，不是聊天接口。RPC 与渲染读取始终绑定同一 Desktop 主进程及后端。
 
-RPC 使用 exa.language_server_pb.LanguageServerService 的 StartCascade、GetAllCascadeTrajectories、GetTrajectoryTurns、GetCascadeTrajectorySteps、SendUserCascadeMessage 等。read从--after水位以CLIENT_TRAJECTORY_VERBOSITY_PROD_UI加disableRehydration读取步骤，不先下载完整GetCascadeTrajectory；probe只读摘要；send优先用GetTrajectoryTurns单点读取lastUserInputStepIndex轮次的userConfig（避免长轮次全量步骤超限），若上一轮为RPC输入无userConfig则回退读取最近16步PROD_UI尾部的userConfig或generatorModel。当前原生步骤接口只核实了stepOffset，--limit限制输出，不宣称限制后端传输；单次响应有8MiB硬上界，超限明确返回response-too-large（delivery=not-sent），不伪装成后端不可达、不回退全历史或重放发送。每次请求重新核对 PID 身份与监听。先无凭据取得该已验证 loopback listener 的证书，随后认证连接信任并钉住该证书；不改全局信任、不走代理、不跟重定向。这不防御已经控制同一用户账号的恶意进程。
+RPC 使用 exa.language_server_pb.LanguageServerService 的 StartCascade、GetAllCascadeTrajectories、LoadTrajectory、GetTrajectoryTurns、GetCascadeTrajectorySteps、SendUserCascadeMessage 等。read从--after水位以CLIENT_TRAJECTORY_VERBOSITY_PROD_UI加disableRehydration读取步骤，不先下载完整GetCascadeTrajectory；probe只读摘要；send在未加载轨迹时先经LoadTrajectory按需加载并读回摘要，随后优先用GetTrajectoryTurns单点读取lastUserInputStepIndex轮次的userConfig（避免长轮次全量步骤超限），若上一轮为RPC输入无userConfig则回退读取最近16步PROD_UI尾部的userConfig或generatorModel。当前原生步骤接口只核实了stepOffset，--limit限制输出，不宣称限制后端传输；单次响应有8MiB硬上界，超限明确返回response-too-large（delivery=not-sent），不伪装成后端不可达、不回退全历史或重放发送。每次请求重新核对 PID 身份与监听。先无凭据取得该已验证 loopback listener 的证书，随后认证连接信任并钉住该证书；不改全局信任、不走代理、不跟重定向。这不防御已经控制同一用户账号的恶意进程。
 
 renderer 通过已验证主进程的 webContents 原生 API 读取，只接受匹配该后端 URL 的真实窗口；输出安全模型值、缓存步骤和 marker 文本，不导出 auth/config token。仅显式 create/open 可调用语义路由；普通 read/probe/list 不导航。Inspector 只在请求期间使用，不启动常驻服务。
 

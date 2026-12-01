@@ -180,6 +180,22 @@
            (rows (get value :trajectorySummaries (js-object))) (row (if (Object/hasOwn rows ident) (get rows ident) nil)))
       (Common/require_control (and row (= (value-type row) "object")) "unknown-session" "Requested trajectory is absent from this backend")
       (Common/require_control (and (Number/isSafeInteger (get row :stepCount 0)) (>= (get row :stepCount 0) 0)) "antigravity-schema" "Unsupported trajectory step count") row))
+  (defasync load-trajectory (host client ident)
+    (await (rpc host client "LoadTrajectory" (js-object :cascadeId ident))))
+  (defasync ensure-loaded (host client ident)
+    (try (await (summary host client ident))
+      (catch missing
+        (unless (= (get missing :code) "unknown-session") (throw missing))
+        (try
+          (let ((row (stored-conversation (await (rpc host client "GetConversation" (js-object :conversationId ident) nil t)))))
+            (Common/require_control (= (get row :id) ident) "antigravity-schema" "Conversation ID does not match request"))
+          (catch error (if (product-unavailable? error) (throw missing) (throw error))))
+        (await (load-trajectory host client ident))
+        (try (await (summary host client ident))
+          (catch loaded-error
+            (if (= (get loaded-error :code) "unknown-session")
+              (throw (Common/control_error "trajectory-not-loaded" "Antigravity LoadTrajectory did not materialize a live trajectory; inspect the session before retrying" "not-sent"))
+              (throw loaded-error)))))))
   (defasync step-page (host client ident offset &optional full-verbosity)
     (let ((steps (get (await (rpc host client "GetCascadeTrajectorySteps"
             (js-object :cascadeId ident :stepOffset offset
@@ -187,7 +203,7 @@
               :disableRehydration t))) :steps (js-array))))
       (Common/require_control (Array/isArray steps) "antigravity-schema" "Unsupported trajectory steps") steps))
   (defasync read (host client ident after limit)
-    (let* ((row (await (summary host client ident)))
+    (let* ((row (await (ensure-loaded host client ident)))
            (available (await (step-page host client ident after)))
            (total (Math/max (get row :stepCount 0) (if (> (js-length available) 0) (+ after (js-length available)) 0)))
            (selected (js-call available :slice 0 limit)) (next (+ after (js-length selected))))
@@ -269,7 +285,7 @@
   (defasync send (host client ident text model no-tools &optional mode)
     (Common/require_control (or (nil? mode) (= mode "queue") (= mode "steer")) "unsupported-mode" "Antigravity supports queue or steer")
     (when (nil? mode) (setq mode "steer"))
-    (let* ((row (await (summary host client ident)))
+    (let* ((row (await (ensure-loaded host client ident)))
            (config (await (resolve-send-config host client ident row))))
       (unless (get config :plannerConfig) (put config :plannerConfig (js-object)))
       (let ((planner (get config :plannerConfig)))
@@ -283,4 +299,4 @@
         :deliveryStrategy (if (= mode "steer") "MESSAGE_DELIVERY_STRATEGY_NEXT_INVOCATION" "MESSAGE_DELIVERY_STRATEGY_WHEN_IDLE")) t))
       (js-object :id ident :delivery "accepted" :mode mode :automaticRetry (not t)
         :note "Backend accepted; steer delivers before the next model invocation; queue waits until idle; read steps/result")))
-  (export service split-argv flag candidates running public-instance discover select client check native-credential rpc session-metadata listing summary step-page read probe model-value valid-stored-model valid-cascade-config resolve-send-config create send))
+  (export service split-argv flag candidates running public-instance discover select client check native-credential rpc session-metadata listing summary load-trajectory ensure-loaded step-page read probe model-value valid-stored-model valid-cascade-config resolve-send-config create send))

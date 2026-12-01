@@ -314,7 +314,6 @@
             ((= action "read") (let ((value (await (Antigravity/read host client ident (get args :after) (get args :limit))))) (when renderer (put value :renderer renderer)) value))
             (t
               (let ((target-info (await (Antigravity/probe host client ident))))
-                (Common/require_control (get target-info :receiver) "trajectory-not-loaded" "Existing Antigravity session has no loaded trajectory; open that exact session before sending")
                 (when (get args :expect_title)
                   (Common/require_control (= (get target-info :title) (get args :expect_title)) "title-mismatch" "Antigravity title changed")))
               (let ((model (get args :model)))
